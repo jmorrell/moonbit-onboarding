@@ -98,10 +98,10 @@ This starter project has no external dependencies yet.
 
 1. It marks the directory as a MoonBit package.
    All `.mbt` files in that folder compile together as one namespace.
-2. It holds folder-wide imports and package settings.
-   Individual `.mbt` files do not have `import` lines at the top.
+2. It configures the package and its imports.
+   Here, `pkgtype(kind: "executable")` tells `moon` to build a runnable program instead of a library.
+   It also holds folder-wide imports, because individual `.mbt` files do not have `import` lines at the top.
 
-Here, `pkgtype(kind: "executable")` tells `moon` to build a runnable program instead of a library.
 A library package with no imports yet has an **empty** `moon.pkg` file.
 That empty file is normal.
 
