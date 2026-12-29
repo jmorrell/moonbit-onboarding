@@ -105,6 +105,9 @@ Here, `pkgtype(kind: "executable")` tells `moon` to build a runnable program ins
 A library package with no imports yet has an **empty** `moon.pkg` file.
 That empty file is normal.
 
+Having both `moon.mod` and `moon.pkg` can feel redundant in a one-file project.
+The split helps when a project grows into multiple packages; see [Modules, Packages, and Imports](./create-module.md).
+
 ### `main.mbt` (Source File)
 
 ```{literalinclude} /sources/quickstart/main.mbt
