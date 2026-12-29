@@ -61,64 +61,72 @@ cd hello
 
 ```text
 hello
-├── .githooks
-│   ├── README.md
-│   └── pre-commit
-├── .github
-│   └── workflows
-│       └── stable_check.yml
 ├── .gitignore
-├── AGENTS.md
-├── LICENSE
-├── README.mbt.md
-├── README.md
-├── cmd
-│   └── main
-│       ├── main.mbt
-│       └── moon.pkg
-├── hello.mbt
-├── hello_test.mbt
-├── hello_wbtest.mbt
 ├── moon.mod
-└── moon.pkg
+├── moon.pkg
+└── main.mbt
+```
+
+```{note}
+This prototype assumes a minimal `moon new` template.
+Today's `moon new` also creates a root library package, `cmd/main/`, test files, `AGENTS.md`, and Git or CI files.
 ```
 
 ## What `moon new` Generates
 
-| Path | Role |
-| --- | --- |
-| `moon.mod` | Module manifest: module name (`username/hello`), version, dependencies, and default target. |
-| `moon.pkg` | Root package manifest: package imports and options for the root library package. |
-| `cmd/main/moon.pkg` | Executable package manifest with `pkgtype(kind: "executable")`. |
-| `cmd/main/main.mbt` | Program entry point containing `fn main`. |
-| `hello.mbt` | Starter source file for root library code. |
-| `hello_wbtest.mbt` | White-box test file with access to private items in the root package. |
-| `hello_test.mbt` | Black-box test file that tests the public API through the `@hello` package alias. |
-| `README.mbt.md` / `README.md` | Module README; `.mbt.md` files can contain checked MoonBit code blocks. |
-| `AGENTS.md` | Guidance for AI coding agents working in this module. |
-| `LICENSE` | Default license file (`Apache-2.0`). |
+You can also create these three files by hand and run `moon run .`.
 
-The hidden `.githooks/` and `.github/` directories and `.gitignore` configure Git hooks, ignores, and CI checks.
+### `moon.mod` (Module Manifest)
 
-## Modules and Packages
+```{literalinclude} /sources/quickstart/moon.mod
+:language: moonbit
+:caption: moon.mod
+```
 
-`moon.mod` marks the **module** root and declares external module dependencies.
-Every directory with a `moon.pkg` file is one **package**, and its `.mbt` files share one flat namespace.
-You declare package imports once in `moon.pkg`, so `.mbt` files have no top-of-file `import` lines.
+`moon.mod` plays the same role as `package.json`, `go.mod`, or `Cargo.toml`.
+Each project has one `moon.mod` file at the repository root.
+It sets the module name (`username/hello`), version, external dependencies, and default target.
+
+### `moon.pkg` (Package Manifest)
+
+```{literalinclude} /sources/quickstart/moon.pkg
+:language: moonbit
+:caption: moon.pkg
+```
+
+`moon.pkg` has two roles:
+
+1. It marks the directory as a MoonBit package.
+   All `.mbt` files in that folder compile together as one namespace.
+2. It holds folder-wide imports and package settings.
+   Individual `.mbt` files do not have `import` lines at the top.
+
+Here, `pkgtype(kind: "executable")` tells `moon` to build a runnable program instead of a library.
+A library package with no imports yet has an **empty** `moon.pkg` file.
+That empty file is normal.
+
+### `main.mbt` (Source File)
+
+```{literalinclude} /sources/quickstart/main.mbt
+:language: moonbit
+:caption: main.mbt
+```
+
+`main.mbt` contains `fn main`, the entry point for your program.
+All `.mbt` files in the same directory share one namespace.
+
+The hidden `.gitignore` file tells Git which build directories to ignore.
 
 ## Top-Level Block Separators (`///|`)
 
-Open `cmd/main/main.mbt`:
+Open `main.mbt`:
 
 ```{code-block} moonbit
-:caption: cmd/main/main.mbt
+:caption: main.mbt
 :class: top-level
 ///|
-/// Entry point for the CLI or runnable program in this template.
-/// Keep main focused; move logic into the library package.
-/// Run with `moon run cmd/main` from the project root.
 fn main {
-  println("Hello")
+  println("Hello, MoonBit!")
 }
 ```
 
@@ -147,16 +155,28 @@ pub fn add(a : Int32, b : Int32) -> Int32 {
 
 Run these four commands from the `hello` module root.
 
-Execute the program in `cmd/main`:
+Run the package in the current directory (`.`):
 
 ```bash
-moon run cmd/main
+moon run .
 ```
 
 Expected output:
 
 ```text
-Hello
+Hello, MoonBit!
+```
+
+Type-check the module without running or building binaries:
+
+```bash
+moon check
+```
+
+Format all `.mbt`, `moon.mod`, and `moon.pkg` files and insert `///|` block separators:
+
+```bash
+moon fmt
 ```
 
 Run all tests in the module:
@@ -165,19 +185,8 @@ Run all tests in the module:
 moon test
 ```
 
-The starter template has no test blocks yet, so `moon test` reports 0 tests until you add one.
-
-Format all `.mbt`, `moon.mod`, and `moon.pkg` files:
-
-```bash
-moon fmt
-```
-
-Type-check the module without building binaries:
-
-```bash
-moon check
-```
+This starter project has no tests yet, so `moon test` reports 0 tests.
+See [Modules, Packages, and Imports](./create-module.md) to add subpackages, `cmd/main/`, and white-box or black-box tests.
 
 ## Next Steps
 

@@ -11,6 +11,20 @@ moon version --all
 node -v
 
 echo ""
+echo "=== 0. quickstart (minimal 3-file executable) ==="
+(
+  cd "$SOURCES/quickstart"
+  moon check --deny-warn
+  moon fmt --check
+  output="$(moon run .)"
+  echo "quickstart output: $output"
+  if [[ "$output" != "Hello, MoonBit!" ]]; then
+    echo "Unexpected quickstart output: $output" >&2
+    exit 1
+  fi
+)
+
+echo ""
 echo "=== 1. create-module (all targets) ==="
 (
   cd "$SOURCES/create-module"

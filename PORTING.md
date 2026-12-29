@@ -20,6 +20,7 @@ Copy the tutorial pages and backing source projects directly:
 | `next/tutorial/for-typescript-programmers.md` | `next/tutorial/for-typescript-programmers.md` | Add new page |
 | `next/tutorial/for-rust-programmers.md` | `next/tutorial/for-rust-programmers.md` | Add new page |
 | `next/tutorial/for-go-programmers.md` | `next/tutorial/for-go-programmers.md` | Replace or link alongside `next/tutorial/for-go-programmers/` |
+| `next/sources/quickstart/` | `next/sources/quickstart/` | Add new source project |
 | `next/sources/create-module/` | `next/sources/create-module/` | Add new source project |
 | `next/sources/cli-quickstart/` | `next/sources/cli-quickstart/` | Replace existing source project |
 | `next/sources/http-server/` | `next/sources/http-server/` | Add new source project |
@@ -82,7 +83,7 @@ Update the landing links in `next/tutorial/index.md` (and `next/index.md` if des
 
 ## 4. Register Source Checks and Refresh i18n
 
-1. Add `next/sources/create-module`, `next/sources/http-server`, `next/sources/wasm-quickstart`, `next/sources/wasm-strings`, and (optionally) `next/sources/cheatsheets` to `moonbit-docs`'s `justfile` / CI source-check targets.
+1. Add `next/sources/quickstart`, `next/sources/create-module`, `next/sources/http-server`, `next/sources/wasm-quickstart`, `next/sources/wasm-strings`, and (optionally) `next/sources/cheatsheets` to `moonbit-docs`'s `justfile` / CI source-check targets.
 2. Refresh gettext translation catalogs (`locales/`) from the `moonbit-docs` root:
 
 ```bash
