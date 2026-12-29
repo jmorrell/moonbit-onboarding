@@ -5,7 +5,7 @@ This guide follows the same library and executable layout as [Native CLI Quickst
 
 - Put JSON types, validation, and store logic in the root library package.
 - Return typed responses from the library so tests need no sockets.
-- Keep `cmd/main` thin so it binds the socket and dispatches routes.
+- Keep `cmd/main` thin: bind the socket and dispatch routes there.
 - Use `moonbitlang/core/async/http` for native async serving.
 
 ## Prerequisites
@@ -46,7 +46,7 @@ http_server
 
 ## Step 2: Configure the Module and Root Package
 
-Replace `moon.mod` to set `preferred_target = "native"`:
+Replace the module manifest `moon.mod` to set `preferred_target = "native"`:
 
 ```{literalinclude} /sources/http-server/moon.mod
 :language: moonbit
@@ -55,7 +55,7 @@ Replace `moon.mod` to set `preferred_target = "native"`:
 
 With this setting, `moon check`, `moon test`, and `moon run` default to the `native` target.
 
-Replace `moon.pkg` to import only `moonbitlang/core/json`:
+Replace the root package manifest `moon.pkg` to import only `moonbitlang/core/json`:
 
 ```{literalinclude} /sources/http-server/moon.pkg
 :language: moonbit
@@ -79,11 +79,14 @@ Create `api.mbt` in the module root:
 
 Key details in `api.mbt`:
 
-- `#derive(Eq, ToJson, FromJson)` generates equality and JSON conversions for `Item`.
-- `pub extend` exposes derived trait methods as dot-callable methods for callers.
+- `#derive(...)` generates `Eq`, `ToJson`, and `FromJson` for `Item`, and `FromJson` for `CreateItemRequest`.
+- `pub extend` exposes derived trait functions as public methods, such as `item.to_json()` and `Item::from_json`.
+- `pub(all)` lets callers construct `Item`, `CreateItemRequest`, and `ApiResponse` directly. `ItemStore` uses `pub` instead, so callers construct it with `ItemStore::new()`.
+- `mut next_id` makes that field mutable. Struct fields are immutable by default, so `mut` lets `add_item` increment the ID.
 - `ToJson::to_json(self.items)` serializes the `Array[Item]` into a JSON array.
-- `create_item` rejects malformed JSON and blank names with `400 Bad Request`.
-- Valid `create_item` calls trim the name, store the item, and return `201 Created`.
+- `catch` in `create_item` handles JSON syntax and decoding errors, returning `400 Bad Request`.
+- `request.name.trim().to_owned()` strips whitespace from the `StringView` slice and returns a `String`.
+- `create_item` rejects empty trimmed names with `400 Bad Request`, stores valid items, and returns `201 Created`.
 
 ## Step 4: Test Without Sockets
 
@@ -109,7 +112,9 @@ All four tests pass without opening a port.
 ## Step 5: Wire Up `cmd/main`
 
 The `cmd/main` package builds the executable binary and imports the async HTTP packages.
-`moonbitlang/core/async` is marked experimental, so `cmd/main/moon.pkg` sets `options("allow-experimental-packages": true)`.
+`pkgtype(kind: "executable")` marks it as a runnable binary.
+`"username/http_server" @api` imports the root package under the custom alias `@api`.
+`moonbitlang/core/async` subpackages are experimental, so `cmd/main/moon.pkg` sets `options("allow-experimental-packages": true)`.
 Keeping that option in `cmd/main/moon.pkg` keeps your root library free of experimental dependencies.
 
 Replace `cmd/main/moon.pkg`:
@@ -129,8 +134,9 @@ Replace `cmd/main/main.mbt` to bind `127.0.0.1:8080` and route requests to `@api
 Key details in `cmd/main/main.mbt`:
 
 - Declaring `async fn main` starts the native async runtime automatically.
+- `catch` handles bind failures on startup and falls back to `""` if reading a request body fails.
 - `match (request.meth, request.path)` dispatches each route to the library.
-- `send_api_response` writes headers, status, reason phrase, and JSON body.
+- `send_api_response` writes the status, reason phrase, headers, and JSON body.
 
 ## Step 6: Run and Test Live Endpoints
 
