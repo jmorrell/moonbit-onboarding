@@ -114,12 +114,12 @@ The split helps when a project grows into multiple packages; see [Modules, Packa
 
 ### `main.mbt` (Source File)
 
-Now we get to actual MoonBit code.
-
 ```{literalinclude} /sources/quickstart/main.mbt
 :language: moonbit
 :caption: main.mbt
 ```
+
+Now we get to actual MoonBit code!
 
 `main.mbt` contains `fn main`, the entry point for your program.
 The filename `main.mbt` is a convention, not a special name.
@@ -128,7 +128,8 @@ All `.mbt` files in the same directory share one namespace.
 
 ## Top-Level Block Separators (`///|`)
 
-The `///|` line at the top of `main.mbt` is MoonBit's **top-level block separator**.
+You might have noticed the funny little `///|` comment at the top of `main.mbt`.
+This is MoonBit's **top-level block separator**.
 It splits top-level declarations so the compiler, IDE, and coding agents can parse and edit blocks independently.
 You do not need to type it by hand; `moon fmt` inserts `///|` automatically before each top-level declaration.
 
