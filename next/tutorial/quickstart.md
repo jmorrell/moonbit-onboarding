@@ -188,7 +188,7 @@ moon test
 ```
 
 This starter project has no tests yet, so `moon test` reports 0 tests.
-Let's add one.
+Let's add one!
 
 Replace `main.mbt` to extract a `greeting` function and add an inline `test` block:
 
@@ -226,7 +226,7 @@ Expected output:
 Total tests: 1, passed: 1, failed: 0.
 ```
 
-As your project grows, see [Modules, Packages, and Imports](./create-module.md) to move tests into separate `*_wbtest.mbt` and `*_test.mbt` files.
+As your project grows, see [Modules, Packages, and Imports](./create-module.md) to move tests into separate files.
 
 ## Next Steps
 
