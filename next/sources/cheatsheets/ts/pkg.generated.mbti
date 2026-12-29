@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/cheatsheets/ts"
+
+// Values
+pub fn describe_state(ApiState) -> String
+
+pub fn find_user(Array[User], Int32) -> User?
+
+pub fn parse_port(String) -> Int32 raise ParseError
+
+pub fn pipeline_demo(Int32) -> Int32
+
+pub fn safe_port(String) -> Int32
+
+pub fn user_label(User?) -> String
+
+// Errors
+pub(all) suberror ParseError {
+  EmptyInput
+}
+
+// Types and methods
+pub(all) enum ApiState {
+  Loading
+  Ready(User)
+  Failed(String)
+}
+
+pub(all) struct User {
+  id : Int32
+  name : String
+}
+
+// Type aliases
+
+// Traits

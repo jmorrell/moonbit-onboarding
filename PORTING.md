@@ -1,0 +1,88 @@
+# Porting Into `moonbitlang/moonbit-docs`
+
+This repository uses the exact Sphinx, MyST, `_ext/`, `next/tutorial/`, and `next/sources/` layout of [`moonbitlang/moonbit-docs`](https://github.com/moonbitlang/moonbit-docs).
+Porting these onboarding pages into `moonbitlang/moonbit-docs` requires zero format conversion.
+
+## 1. File Mapping (1:1 Drop-In)
+
+Copy the tutorial pages and backing source projects directly:
+
+| Source (`moonbit-onboarding`) | Destination (`moonbitlang/moonbit-docs`) | Action |
+| --- | --- | --- |
+| `next/tutorial/quickstart.md` | `next/tutorial/quickstart.md` | Add new page |
+| `next/tutorial/create-module.md` | `next/tutorial/create-module.md` | Add new page |
+| `next/tutorial/wasm-quickstart.md` | `next/tutorial/wasm-quickstart.md` | Add new page |
+| `next/tutorial/cli-quickstart.md` | `next/tutorial/cli-quickstart.md` | Replace existing page |
+| `next/tutorial/fullstack-one-project.md` | `next/tutorial/fullstack-one-project.md` | Replace existing page |
+| `next/tutorial/for-typescript-programmers.md` | `next/tutorial/for-typescript-programmers.md` | Add new page |
+| `next/tutorial/for-rust-programmers.md` | `next/tutorial/for-rust-programmers.md` | Add new page |
+| `next/tutorial/for-go-programmers.md` | `next/tutorial/for-go-programmers.md` | Replace or link alongside `next/tutorial/for-go-programmers/` |
+| `next/sources/create-module/` | `next/sources/create-module/` | Add new source project |
+| `next/sources/wasm-quickstart/` | `next/sources/wasm-quickstart/` | Add new source project |
+| `next/sources/cli-quickstart/` | `next/sources/cli-quickstart/` | Replace existing source project |
+| `next/sources/fullstack-one-project/` | `next/sources/fullstack-one-project/` | Replace existing source project |
+| `next/sources/cheatsheets/` | `next/sources/cheatsheets/` | Optional: keep in CI to verify cheatsheet snippets |
+
+Do **not** overwrite `moonbitlang/moonbit-docs/next/conf.py` or `next/index.md` wholesale; instead merge only the `toctree` entries listed below.
+
+## 2. Convert External Reference Links to Internal Paths
+
+In this standalone prototype, links to the official Language Reference and Toolchain Reference use absolute `https://docs.moonbitlang.com/en/latest/...` URLs so there are zero broken internal links.
+When porting into `moonbitlang/moonbit-docs`, replace those URLs with root-relative `.md` paths:
+
+| Standalone URL | In-tree `moonbit-docs` path |
+| --- | --- |
+| `https://docs.moonbitlang.com/en/latest/language/index.html` | `/language/index.md` |
+| `https://docs.moonbitlang.com/en/latest/language/packages.html` | `/language/packages.md` |
+| `https://docs.moonbitlang.com/en/latest/language/error-handling.html` | `/language/error-handling.md` |
+| `https://docs.moonbitlang.com/en/latest/language/tests.html` | `/language/tests.md` |
+| `https://docs.moonbitlang.com/en/latest/language/ffi.html` | `/language/ffi.md` |
+| `https://docs.moonbitlang.com/en/latest/language/async-experimental.html` | `/language/async-experimental.md` |
+| `https://docs.moonbitlang.com/en/latest/toolchain/index.html` | `/toolchain/index.md` |
+| `https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html` | `/toolchain/moon/module.md` |
+| `https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html` | `/toolchain/moon/package.md` |
+| `https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options` | `/toolchain/moon/package.md#link-options` |
+| `https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#supported-targets` | `/toolchain/moon/package.md#supported-targets` |
+| `https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html` | `/toolchain/moon/commands.md` |
+
+Verify zero remaining hardcoded `docs.moonbitlang.com` links inside `next/tutorial/`:
+
+```bash
+grep -rn "docs.moonbitlang.com/en/latest" next/tutorial/
+```
+
+## 3. Update `toctree` in `moonbit-docs/next/tutorial/index.md`
+
+Add the new pages to the `{toctree}` block in `next/tutorial/index.md`:
+
+```markdown
+```{toctree}
+:hidden:
+quickstart
+create-module
+wasm-quickstart
+cli-quickstart
+fullstack-one-project
+for-typescript-programmers
+for-rust-programmers
+for-go-programmers
+tour
+```
+```
+
+Update the landing links in `next/tutorial/index.md` (and `next/index.md` if desired) so newcomers start with `quickstart.md` and `create-module.md`.
+
+## 4. Register Source Checks and Refresh i18n
+
+1. Add `next/sources/create-module`, `next/sources/wasm-quickstart`, and (optionally) `next/sources/cheatsheets` to `moonbit-docs`'s `justfile` / CI source-check targets.
+2. Refresh gettext translation catalogs (`locales/`) from the `moonbit-docs` root:
+
+```bash
+just i18n
+```
+
+3. Build the HTML docs and check for warnings:
+
+```bash
+cd next && uv run --with-requirements requirements.txt make html SPHINXOPTS="-W --keep-going"
+```

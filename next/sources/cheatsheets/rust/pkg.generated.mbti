@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/cheatsheets/rust"
+
+// Values
+pub fn area(Shape) -> Double
+
+pub fn divide(Int32, Int32) -> Int32 raise MathError
+
+pub fn divide_or_zero(Int32, Int32) -> Int32
+
+pub fn[T : Show] format_pair(T, T) -> String
+
+pub fn issue_token(String) -> Token
+
+// Errors
+pub(all) suberror MathError {
+  DivByZero
+}
+
+// Types and methods
+pub(all) struct Point {
+  x : Int32
+  y : Int32
+}
+pub impl Renderable for Point
+pub impl SealedLabel for Point
+
+pub(all) enum Shape {
+  Circle(Double)
+  Rect(Double, Double)
+}
+
+pub struct Token {
+  value : String
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait Renderable {
+  fn render(Self) -> String
+}
+
+pub trait SealedLabel {
+  fn label(Self) -> String
+}

@@ -1,0 +1,9 @@
+next/_build/
+next/sources/**/_build/
+next/sources/**/.mooncakes/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

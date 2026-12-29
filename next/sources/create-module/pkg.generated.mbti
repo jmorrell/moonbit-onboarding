@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/greeter"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_summary(Greeting) -> Summary
+
+pub fn greet(String) -> String raise GreetingError
+
+pub fn greet_many(String, String) -> Greeting raise GreetingError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror GreetingError {
+  EmptyName
+  InvalidRepeat(String)
+}
+pub fn GreetingError::equal(Self, Self) -> Bool
+pub fn GreetingError::not_equal(Self, Self) -> Bool
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Greeting {
+  message : String
+  repeat : Int32
+}
+pub fn Greeting::equal(Self, Self) -> Bool
+pub fn Greeting::not_equal(Self, Self) -> Bool
+
+pub struct Summary {
+  text : String
+  count : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbit-community/fullstack-one-project-doc/shared"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn validate_request(SubmitTitleRequest) -> Unit raise TitleValidationError
+
+pub fn warning_text(TitleValidationError) -> String
+
+// Errors
+#derive(Eq, @json.FromJson, @json.ToJson)
+pub(all) suberror TitleValidationError {
+  EmptyTitle
+  TooLong(Int32)
+  ForbiddenHash
+}
+pub fn TitleValidationError::equal(Self, Self) -> Bool
+pub fn TitleValidationError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn TitleValidationError::not_equal(Self, Self) -> Bool
+pub fn TitleValidationError::to_json(Self) -> @json.Json
+
+// Types and methods
+#derive(Eq, @json.FromJson, @json.ToJson)
+pub(all) struct SubmitTitleRequest {
+  title : String
+}
+pub fn SubmitTitleRequest::equal(Self, Self) -> Bool
+pub fn SubmitTitleRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SubmitTitleRequest::not_equal(Self, Self) -> Bool
+pub fn SubmitTitleRequest::to_json(Self) -> @json.Json
+
+#derive(Eq, @json.FromJson, @json.ToJson)
+pub(all) enum SubmitTitleResponse {
+  Accepted(String)
+  ValidationError(TitleValidationError)
+  InvalidJson
+}
+pub fn SubmitTitleResponse::equal(Self, Self) -> Bool
+pub fn SubmitTitleResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SubmitTitleResponse::not_equal(Self, Self) -> Bool
+pub fn SubmitTitleResponse::output(Self, &Logger) -> Unit
+pub fn SubmitTitleResponse::to_json(Self) -> @json.Json
+pub fn SubmitTitleResponse::to_string(Self) -> String
+pub impl Show for SubmitTitleResponse
+
+// Type aliases
+
+// Traits

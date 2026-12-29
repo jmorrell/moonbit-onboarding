@@ -1,0 +1,10 @@
+import {
+  "username/download_cli" @app,
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": true,
+)

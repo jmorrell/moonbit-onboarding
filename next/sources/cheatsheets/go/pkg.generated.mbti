@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/cheatsheets/go"
+
+// Values
+pub fn default_config() -> ServerConfig
+
+pub fn[T : Describable] print_summary(T) -> String
+
+pub fn safe_port(Int32) -> Int32
+
+pub fn status_text(Status) -> String
+
+pub fn validate_port(Int32) -> Int32 raise ConfigError
+
+// Errors
+pub(all) suberror ConfigError {
+  InvalidPort(Int32)
+}
+
+// Types and methods
+pub(all) struct ServerConfig {
+  host : String
+  port : Int32
+}
+pub impl Describable for ServerConfig
+
+pub(all) enum Status {
+  Running(Int32)
+  Stopped
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait Describable {
+  fn describe(Self) -> String
+}
