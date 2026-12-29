@@ -260,6 +260,7 @@ External modules cannot import any package under `internal/`.
 
 ## Next Steps
 
+- Continue to [Working with Coding Agents](./using-agents.md) to navigate code and verify edits with coding agents.
 - Build a native CLI in [Native CLI Quickstart](./cli-quickstart.md).
 - Serve a native JSON API in [Build an HTTP Server](./http-server.md).
 - Read the full [Packages Reference](https://docs.moonbitlang.com/en/latest/language/packages.html), [Module Manifest Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html), and [Package Manifest Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html).

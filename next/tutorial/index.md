@@ -6,6 +6,7 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 
 - [5-Minute Quickstart](./quickstart.md): Install MoonBit, create a module, and run the core commands.
 - [Modules, Packages, and Imports](./create-module.md): Learn `moon.mod`, `moon.pkg`, package imports, visibility, and tests.
+- [Working with Coding Agents](./using-agents.md): Use `AGENTS.md`, `moon ide`, `moon explain`, and `.mbti` files with coding agents.
 
 ## Target Guides
 
@@ -25,6 +26,7 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 :hidden:
 quickstart
 create-module
+using-agents
 cli-quickstart
 http-server
 wasm-quickstart

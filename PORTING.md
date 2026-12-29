@@ -11,6 +11,7 @@ Copy the tutorial pages and backing source projects directly:
 | --- | --- | --- |
 | `next/tutorial/quickstart.md` | `next/tutorial/quickstart.md` | Add new page |
 | `next/tutorial/create-module.md` | `next/tutorial/create-module.md` | Add new page |
+| `next/tutorial/using-agents.md` | `next/tutorial/using-agents.md` | Add new page |
 | `next/tutorial/cli-quickstart.md` | `next/tutorial/cli-quickstart.md` | Replace existing page |
 | `next/tutorial/http-server.md` | `next/tutorial/http-server.md` | Add new page |
 | `next/tutorial/wasm-quickstart.md` | `next/tutorial/wasm-quickstart.md` | Add new page |
@@ -64,6 +65,7 @@ Add the new pages to the `{toctree}` block in `next/tutorial/index.md`:
 :hidden:
 quickstart
 create-module
+using-agents
 cli-quickstart
 http-server
 wasm-quickstart
@@ -76,7 +78,7 @@ tour
 ```
 ```
 
-Update the landing links in `next/tutorial/index.md` (and `next/index.md` if desired) so newcomers start with `quickstart.md` and `create-module.md`.
+Update the landing links in `next/tutorial/index.md` (and `next/index.md` if desired) so newcomers start with `quickstart.md`, `create-module.md`, and `using-agents.md`.
 
 ## 4. Register Source Checks and Refresh i18n
 

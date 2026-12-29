@@ -4,15 +4,6 @@ Install MoonBit, create a module, inspect every generated file, and run the core
 
 ## Install MoonBit
 
-Choose either the VS Code extension or the command-line installer.
-
-### Option 1: VS Code Extension
-
-1. Install the [MoonBit Language extension](https://marketplace.visualstudio.com/items?itemName=moonbit.moonbit-lang) in VS Code.
-2. Open the Command Palette and run **MoonBit: Install moonbit toolchain**.
-
-### Option 2: Command-Line Installer
-
 On Linux or macOS, run:
 
 ```bash
@@ -25,15 +16,29 @@ On Windows PowerShell, run:
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser; irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
 ```
 
-The installer places `moon`, `moonc`, and `moonrun` in `$HOME/.moon/bin` and updates your `PATH`.
-`moon` is the build tool, `moonc` is the compiler, and `moonrun` runs WebAssembly binaries.
-Restart your terminal if `moon` is not found.
+The installer updates your `PATH` and installs three commands in `$HOME/.moon/bin`:
 
-Verify the installation:
+- `moon`: the build tool and package manager.
+- `moonc`: the compiler.
+- `moonrun`: runs WebAssembly binaries.
+
+Verify all three commands and print their versions:
 
 ```bash
 moon version --all
 ```
+
+Example output:
+
+```text
+moon 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moon
+moonc v1.0.0-rc2+ca74ebe6d (2026-12-04) ~/.moon/bin/moonc
+moonrun 0.1.20261207 (454d7df 2026-12-07) ~/.moon/bin/moonrun
+```
+
+Each line prints the version, build date, and installed path for one command.
+
+If your terminal cannot find `moon`, restart your terminal and run the command again.
 
 Update the toolchain later with:
 

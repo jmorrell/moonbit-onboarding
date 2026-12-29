@@ -1,0 +1,241 @@
+# Working with Coding Agents
+
+Use MoonBit's built-in files and CLI tools to guide coding agents, navigate code, and verify changes.
+The examples below run against the `username/greeter` module from `next/sources/create-module/`.
+
+## What `moon new` Gives Your Agent
+
+`moon new` creates an `AGENTS.md` file in every new module root.
+It summarizes package structure (`moon.mod`, `moon.pkg`, `_test.mbt`, and `_wbtest.mbt`), `///|` block conventions, and core commands.
+It also links to the official MoonBit skills catalog at [github.com/moonbitlang/skills](https://github.com/moonbitlang/skills).
+
+Run `moon info` to generate a compact `pkg.generated.mbti` interface file for each package.
+An agent can read `.mbti` files instead of scanning every `.mbt` file in the module.
+After a refactor, run `git diff '*.mbti'` to confirm that public APIs did not change unexpectedly.
+
+Here is the generated interface for `next/sources/create-module/`:
+
+```{literalinclude} /sources/create-module/pkg.generated.mbti
+:language: moonbit
+:caption: pkg.generated.mbti
+```
+
+## Navigate Code with `moon ide`
+
+Use `moon ide` for compiler-aware navigation instead of text search.
+Run these commands from inside a MoonBit module root.
+
+### Summarize a File or Package
+
+Run `moon ide outline .` to list top-level declarations in the current package without reading every function body:
+
+```bash
+moon ide outline .
+```
+
+Output excerpt:
+
+```text
+greeter.mbt:
+ 2 |using @fmt {shout}
+   |...
+ 5 |#derive(Eq, Debug)
+ 6 |pub(all) suberror GreetingError {
+   |...
+31 |fn clean_name(raw : String) -> String {
+   |...
+36 |pub fn greet(name : String) -> String raise GreetingError {
+   |...
+```
+
+Pass a single file path (such as `moon ide outline ./greeter.mbt`) to limit the output to one file.
+
+### Search Exported APIs with `moon ide doc`
+
+Search APIs from the current module, `moonbitlang/core`, and registry symbol indexes:
+
+```bash
+moon ide doc '@json'
+```
+
+Output excerpt:
+
+```text
+package "moonbitlang/core/json"
+
+pub let null : Json
+pub fn[T : FromJson] from_json(Json, path? : DecodeContext) -> T raise JsonDecodeError
+pub fn json_inspect(&ToJson, content? : Json, loc~ : SourceLoc, args_loc~ : ArgsLoc) -> Unit raise InspectError
+pub fn parse(StringView, max_nesting_depth? : Int32, reject_duplicate_keys? : Bool, preserve_number_repr? : Bool) -> Json raise ParseError
+pub fn[T : ToJson] to_json(T) -> Json
+pub fn valid(StringView) -> Bool
+```
+
+Use `moon ide doc 'String::length'` or `moon ide doc '*parse*'` to narrow the lookup.
+
+### Jump to Definitions, References, Types, and Renames
+
+Use these four commands for targeted lookups and safe refactors:
+
+- `peek-def`: resolve a definition and print its surrounding source context.
+- `find-references`: list usages across the module and tests.
+- `hover`: print type signatures and doc comments at a `path:line[:col]` position.
+- `rename`: print a semantic patch preview, or rewrite files with `--apply`.
+
+```bash
+moon ide peek-def greet --loc ./greeter.mbt
+moon ide find-references greet --loc ./greeter.mbt:36
+moon ide hover greet --loc ./greeter.mbt:36
+moon ide rename greet format_greeting --loc ./greeter.mbt:36
+```
+
+`peek-def` prints the exact file range and function body:
+
+```text
+Found 1 symbols matching 'greet':
+
+`pub fn greet` in package username/greeter at .../greeter.mbt:35-42
+35 | ///|
+   | pub fn greet(name : String) -> String raise GreetingError {
+   |   let clean = clean_name(name)
+   |   if clean.length() == 0 {
+   |     raise EmptyName
+   |   }
+   |   shout("Hello, \{clean}")
+   | }
+```
+
+`find-references` locates all 3 call sites in `greeter.mbt` and `greeter_test.mbt`.
+`hover` returns the signature `fn greet(name : String) -> String raise GreetingError`.
+`rename` prints a patch-style diff without editing files; add `--apply` to rewrite files in place.
+
+Pass `--json` to `peek-def`, `find-references`, or `hover` when an agent parses structured output:
+
+```bash
+moon ide peek-def greet --loc ./greeter.mbt --json
+```
+
+Output:
+
+```json
+[{"path":".../greeter.mbt","range":"36:8-36:13"}]
+```
+
+## Look Up Compiler Diagnostics Offline
+
+Use `moon explain` to inspect compiler warnings, error codes, and attributes without network access.
+
+List all diagnostic codes and attributes:
+
+```bash
+moon explain --diagnostic
+moon explain --attribute
+```
+
+Inspect one diagnostic code:
+
+```bash
+moon explain --diagnostic E0025
+```
+
+Output excerpt:
+
+```text
+# E0025
+
+Warning name: `test_unqualified_package`
+
+Using implicitly imported API in test.
+
+This warning is enabled by default. It is emitted when a test uses an API that
+is implicitly imported. Prefer adding an explicit import or qualifying the name
+to make the dependency clear.
+```
+
+Inspect one attribute:
+
+```bash
+moon explain --attribute derive
+```
+
+Output excerpt:
+
+```text
+# Derive Attribute
+
+Use `#derive(...)` before a type definition to generate implementations of
+supported traits. Each field must satisfy the requirements of the derived
+trait.
+```
+
+The `derive` output also notes that `moon fmt` migrates older trailing `derive(...)` syntax.
+
+## Run the Fast Verification Loop
+
+Ask your agent to run this loop after every code edit:
+
+```bash
+moon check --deny-warn
+moon test --deny-warn
+moon info && moon fmt
+```
+
+1. `moon check --deny-warn` type-checks all packages and rejects warnings.
+2. `moon test --deny-warn` runs white-box and black-box tests.
+3. `moon info && moon fmt` updates `.mbti` interfaces and formats manifests and source files.
+
+### Why `///|` Helps Agents Edit Safely
+
+MoonBit separates top-level declarations with `///|`.
+Block order inside a package does not matter, and the compiler parses each block independently.
+An agent can edit or move one declaration block without breaking surrounding code.
+
+### Snapshot Tests vs. Assertions
+
+Choose assertions or snapshots based on how likely the output is to change:
+
+- Use `assert_eq` or `assert_true` for stable, exact results.
+- Use `inspect(value, content="...")` or `debug_inspect(value, content="...")` (with `#derive(Debug)`) for structured output.
+- Run `moon test --update` to refresh snapshot `content` strings after an intentional change.
+- Review updated snapshots in `git diff` before committing.
+
+### Check Test Coverage
+
+Run `moon coverage analyze` to instrument tests and list uncovered lines:
+
+```bash
+moon coverage analyze
+```
+
+Output from `next/sources/create-module/`:
+
+```text
+Total: 5 uncovered line(s) in 2 file(s)
+```
+
+It reports 2 uncovered error branches in `greeter.mbt` and 3 uncovered lines in `cmd/main/main.mbt`.
+Redirect output with `moon coverage analyze > uncovered.log` when an agent inspects a large module.
+
+## Prevent Pre-1.0 Syntax Hallucinations
+
+Older models trained on pre-1.0 MoonBit code often emit outdated syntax.
+Give your agent these three sources of truth:
+
+- Single-file Markdown docs at [docs.moonbitlang.com/en/latest/llms.txt](https://docs.moonbitlang.com/en/latest/llms.txt).
+- Local package and stdlib lookups via `moon ide doc`.
+- Offline diagnostic and attribute docs via `moon explain`.
+
+Watch for these five common pre-1.0 mistakes during code review:
+
+| Pre-1.0 syntax (avoid) | MoonBit 1.0 syntax (use) |
+| --- | --- |
+| `moon.mod.json` / `moon.pkg.json` | `moon.mod` / `moon.pkg` |
+| `fn Type::f[T](...)` | `fn[T] Type::f(...)` |
+| `fn f() -> Int!Err` | `fn f() -> Int raise Err` |
+| `struct S { ... } derive(Eq)` | `#derive(Eq)` before `struct S` |
+| `fn T::op_add(...)` | `impl Add for T with add(...)` |
+
+## Next Steps
+
+- Build a native CLI in [Native CLI Quickstart](./cli-quickstart.md).
+- Serve a native JSON API in [Build an HTTP Server](./http-server.md).

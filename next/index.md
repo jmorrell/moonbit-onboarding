@@ -5,10 +5,11 @@ This site is an onboarding documentation prototype for [`moonbitlang/moonbit-doc
 
 ## Getting Started
 
-Read these two tutorials in order if you have never written MoonBit before.
+Read these three tutorials in order if you have never written MoonBit before.
 
 - [5-Minute Quickstart](./tutorial/quickstart.md): Install MoonBit, create a module, and run the core toolchain commands.
 - [Modules, Packages, and Imports](./tutorial/create-module.md): Learn `moon.mod`, `moon.pkg`, package imports, visibility, and tests.
+- [Working with Coding Agents](./tutorial/using-agents.md): Use `AGENTS.md`, `moon ide`, `moon explain`, and `.mbti` files with coding agents.
 
 ## Target Guides
 
