@@ -151,7 +151,7 @@ pub fn add(a : Int32, b : Int32) -> Int32 {
 ```
 
 This separator may look unusual at first, especially because `moon fmt` adds it for you.
-It is part of how MoonBit keeps error recovery and compilation fast as projects grow large.
+It helps MoonBit give clearer errors on incomplete, mid-edit code, and it keeps compilation fast as projects grow large.
 
 ## Run, Test, and Format
 
