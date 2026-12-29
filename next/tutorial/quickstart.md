@@ -150,8 +150,8 @@ pub fn add(a : Int32, b : Int32) -> Int32 {
 }
 ```
 
-This separator may look unusual at first, especially because `moon fmt` adds it for you.
-It helps MoonBit give clearer errors on incomplete, mid-edit code, and it keeps compilation fast as projects grow large.
+This separator may look unusual and unnecessary at first, especially because `moon fmt` adds it for you.
+It helps MoonBit give clearer errors on incomplete, mid-edit code, and it keeps compilation lightning fast as projects grow large.
 
 ## Run, Test, and Format
 
