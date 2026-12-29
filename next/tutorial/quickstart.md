@@ -188,7 +188,45 @@ moon test
 ```
 
 This starter project has no tests yet, so `moon test` reports 0 tests.
-See [Modules, Packages, and Imports](./create-module.md) to add subpackages, `cmd/main/`, and white-box or black-box tests.
+Let's add one.
+
+Replace `main.mbt` to extract a `greeting` function and add an inline `test` block:
+
+```{code-block} moonbit
+:caption: main.mbt
+:class: top-level
+///|
+fn greeting(name : String) -> String {
+  "Hello, \{name}!"
+}
+
+///|
+fn main {
+  println(greeting("MoonBit"))
+}
+
+///|
+test "greeting" {
+  assert_eq(greeting("MoonBit"), "Hello, MoonBit!")
+}
+```
+
+`\{name}` embeds a value inside a string literal.
+`test` blocks and `assert_eq` are built into MoonBit, so you need no test framework.
+
+Run `moon test` again:
+
+```bash
+moon test
+```
+
+Expected output:
+
+```text
+Total tests: 1, passed: 1, failed: 0.
+```
+
+As your project grows, see [Modules, Packages, and Imports](./create-module.md) to move tests into separate `*_wbtest.mbt` and `*_test.mbt` files.
 
 ## Next Steps
 
