@@ -18,9 +18,11 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser; irm https://cli.moonbitlang
 
 The installer updates your `PATH` and installs three commands in `$HOME/.moon/bin`:
 
-- `moon`: the build tool and package manager.
-- `moonc`: the compiler.
-- `moonrun`: runs WebAssembly binaries.
+- `moon`: The main CLI. It creates projects, manages dependencies, formats code, and runs builds and tests.
+- `moonc`: The MoonBit compiler. It compiles `.mbt` files to Wasm, WasmGC, JavaScript, or native binaries.
+- `moonrun`: The local WebAssembly runtime. It runs compiled `.wasm` programs and tests from your terminal without a browser.
+
+You run `moon` directly; it invokes `moonc` and `moonrun` automatically when needed.
 
 Verify all three commands and print their versions:
 
@@ -93,7 +95,7 @@ hello
 | `hello_wbtest.mbt` | White-box test file with access to private items in the root package. |
 | `hello_test.mbt` | Black-box test file that tests the public API through the `@hello` package alias. |
 | `README.mbt.md` / `README.md` | Module README; `.mbt.md` files can contain checked MoonBit code blocks. |
-| `AGENTS.md` | Workspace guidance for AI coding agents working in this module. |
+| `AGENTS.md` | Guidance for AI coding agents working in this module. |
 | `LICENSE` | Default license file (`Apache-2.0`). |
 
 The hidden `.githooks/` and `.github/` directories and `.gitignore` configure Git hooks, ignores, and CI checks.
@@ -120,10 +122,11 @@ fn main {
 }
 ```
 
-`///|` is MoonBit's **top-level block separator**, allowing the compiler and IDE to parse each top-level declaration independently.
+`///|` is MoonBit's **top-level block separator**.
+It lets the compiler and IDE parse each top-level declaration independently.
 `moon fmt` inserts `///|` automatically before each top-level `fn`, `let`, `struct`, `enum`, `suberror`, `trait`, `impl`, or `test` block.
 
-Follow two rules when writing `///|`:
+Follow two rules when you write `///|`:
 
 - Never place `///|` inside a function body or nested block.
 - Never place `///|` between a `///` doc comment or `#derive(...)` attribute and its declaration.

@@ -1,19 +1,19 @@
 # Working with Coding Agents
 
 Use MoonBit's built-in files and CLI tools to guide coding agents, navigate code, and verify changes.
-The examples below run against the `username/greeter` module from `next/sources/create-module/`.
+The examples below use the `username/greeter` module from [Modules, Packages, and Imports](./create-module.md).
 
 ## What `moon new` Gives Your Agent
 
 `moon new` creates an `AGENTS.md` file in every new module root.
-It summarizes package structure (`moon.mod`, `moon.pkg`, `_test.mbt`, and `_wbtest.mbt`), `///|` block conventions, and core commands.
+It summarizes package structure (`moon.mod`, `moon.pkg`, `_test.mbt`, and `_wbtest.mbt`), `///|` top-level block separators, and core commands.
 It also links to the official MoonBit skills catalog at [github.com/moonbitlang/skills](https://github.com/moonbitlang/skills).
 
 Run `moon info` to generate a compact `pkg.generated.mbti` interface file for each package.
 An agent can read `.mbti` files instead of scanning every `.mbt` file in the module.
 After a refactor, run `git diff '*.mbti'` to confirm that public APIs did not change unexpectedly.
 
-Here is the generated interface for `next/sources/create-module/`:
+Here is the generated interface for `username/greeter`:
 
 ```{literalinclude} /sources/create-module/pkg.generated.mbti
 :language: moonbit
@@ -52,7 +52,7 @@ Pass a single file path (such as `moon ide outline ./greeter.mbt`) to limit the 
 
 ### Search Exported APIs with `moon ide doc`
 
-Search APIs from the current module, `moonbitlang/core`, and registry symbol indexes:
+Search exported APIs from the current module, `moonbitlang/core`, and `mooncakes.io` registry packages:
 
 ```bash
 moon ide doc '@json'
@@ -80,7 +80,9 @@ Use these four commands for targeted lookups and safe refactors:
 - `peek-def`: resolve a definition and print its surrounding source context.
 - `find-references`: list usages across the module and tests.
 - `hover`: print type signatures and doc comments at a `path:line[:col]` position.
-- `rename`: print a semantic patch preview, or rewrite files with `--apply`.
+- `rename`: print a patch-style diff, or rewrite files with `--apply`.
+
+Pass `--loc` with a file path or a 1-based `path:line[:col]` position to narrow the lookup.
 
 ```bash
 moon ide peek-def greet --loc ./greeter.mbt
@@ -186,7 +188,7 @@ moon info && moon fmt
 
 ### Why `///|` Helps Agents Edit Safely
 
-MoonBit separates top-level declarations with `///|`.
+MoonBit separates declarations with the `///|` top-level block separator.
 Block order inside a package does not matter, and the compiler parses each block independently.
 An agent can edit or move one declaration block without breaking surrounding code.
 
@@ -207,7 +209,7 @@ Run `moon coverage analyze` to instrument tests and list uncovered lines:
 moon coverage analyze
 ```
 
-Output from `next/sources/create-module/`:
+Output from `username/greeter`:
 
 ```text
 Total: 5 uncovered line(s) in 2 file(s)
@@ -219,10 +221,10 @@ Redirect output with `moon coverage analyze > uncovered.log` when an agent inspe
 ## Prevent Pre-1.0 Syntax Hallucinations
 
 Older models trained on pre-1.0 MoonBit code often emit outdated syntax.
-Give your agent these three sources of truth:
+Give your agent these three references:
 
 - Single-file Markdown docs at [docs.moonbitlang.com/en/latest/llms.txt](https://docs.moonbitlang.com/en/latest/llms.txt).
-- Local package and stdlib lookups via `moon ide doc`.
+- Local package and standard library lookups via `moon ide doc`.
 - Offline diagnostic and attribute docs via `moon explain`.
 
 Watch for these five common pre-1.0 mistakes during code review:
