@@ -74,8 +74,6 @@ Today's `moon new` also creates a root library package, `cmd/main/`, test files,
 
 ## What `moon new` Generates
 
-You can also create these three files by hand and run `moon run .`.
-
 ### `moon.mod` (Module Manifest)
 
 ```{literalinclude} /sources/quickstart/moon.mod
@@ -85,7 +83,8 @@ You can also create these three files by hand and run `moon run .`.
 
 `moon.mod` plays the same role as `package.json`, `go.mod`, or `Cargo.toml`.
 Each project has one `moon.mod` file at the repository root.
-It sets the module name (`username/hello`), version, external dependencies, and default target.
+It sets the module name (`username/hello`), version, and external dependencies.
+This starter project has no external dependencies yet.
 
 ### `moon.pkg` (Package Manifest)
 
@@ -113,6 +112,8 @@ That empty file is normal.
 ```
 
 `main.mbt` contains `fn main`, the entry point for your program.
+The filename `main.mbt` is a convention, not a special name.
+`pkgtype(kind: "executable")` looks for `fn main` in any `.mbt` file in the directory.
 All `.mbt` files in the same directory share one namespace.
 
 The hidden `.gitignore` file tells Git which build directories to ignore.
