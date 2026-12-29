@@ -133,7 +133,7 @@ This is MoonBit's **top-level block separator**.
 It splits top-level declarations so the compiler, IDE, and coding agents can parse and edit blocks independently.
 You do not need to type it by hand; `moon fmt` inserts `///|` automatically before each top-level declaration.
 
-Follow two rules when you write `///|`:
+Two rules determine where this separator belongs:
 
 - Never place `///|` inside a function body or nested block.
 - Never place `///|` between a `///` doc comment or `#derive(...)` attribute and its declaration.
