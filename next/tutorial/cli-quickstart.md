@@ -3,10 +3,15 @@
 Build a native MoonBit command-line tool that downloads a URL to standard output or a file.
 This guide uses the standard MoonBit layout for CLI projects:
 
-- Put argument parsing and core logic in the root library package.
-- Keep `cmd/main` small and focused on entry-point wiring.
+- Put argument parsing and download logic in the root library package.
+- Keep `cmd/main` thin so it reads arguments and calls the library.
 - Use `moonbitlang/core/async` for native IO.
 - Test argument parsing without network access.
+
+## Prerequisites
+
+- Install the MoonBit toolchain (`moon`, `moonc`, and `moonrun`).
+- Install a C compiler (such as `clang` or `gcc`) for the `native` target.
 
 ## Step 1: Create the Module
 
@@ -17,7 +22,7 @@ moon new download_cli
 cd download_cli
 ```
 
-Delete the three starter source files that this guide replaces:
+Delete the three starter source files:
 
 ```bash
 rm download_cli.mbt download_cli_test.mbt download_cli_wbtest.mbt
@@ -58,11 +63,10 @@ Replace `moon.pkg` to import argument parsing, async IO, and test helpers:
 :caption: moon.pkg
 ```
 
-Both `moonbitlang/core/argparse` and `moonbitlang/core/async` ship in the standard library.
-You do not need `moon add` to use them.
+Both `moonbitlang/core/argparse` and `moonbitlang/core/async` ship in the standard library, so you do not need `moon add`.
 The `for "test"` block imports `moonbitlang/core/test` only when you run tests.
 
-`moonbitlang/core/async` targets `native` best, and its API is still experimental before 1.0 stability.
+`moonbitlang/core/async` provides native async IO and is marked experimental.
 Add `options("allow-experimental-packages": true)` to opt in and silence experimental-package warnings.
 
 ## Step 4: Keep Parsing in the Library Package
@@ -70,30 +74,34 @@ Add `options("allow-experimental-packages": true)` to opt in and silence experim
 The root package defines the CLI interface and parses arguments into a typed `Config` struct.
 The `command()` function sets the displayed program name to `moon-fetch`.
 
-Create `config.mbt`:
+Create `config.mbt` in the module root:
 
 ```{literalinclude} /sources/cli-quickstart/config.mbt
 :language: moonbit
 :caption: config.mbt
 ```
 
+Key syntax in `config.mbt`:
+
+- `-> Config raise` lets `parse_config` raise errors via `fail(...)`, and `argv~` passes `argv` to the labeled `argv` parameter.
+- `guard ... is ... else` matches the parsed map and raises an error early if `"url"` is missing.
+
 ## Step 5: Put Async IO Behind One Function
 
-The `run` function downloads the URL.
-If the user passes `-o`, it writes the response body to a file.
-Otherwise, it writes the body to standard output.
-
-Create `download.mbt`:
+Create `download.mbt` in the module root to download the URL to a file (`-o`) or standard output:
 
 ```{literalinclude} /sources/cli-quickstart/download.mbt
 :language: moonbit
 :caption: download.mbt
 ```
 
+`download.mbt` uses `Config` from `config.mbt` with no import because both files belong to the root package.
+`defer` closes each stream when `run` returns, and `200..<300` matches HTTP 2xx status codes.
+
 ## Step 6: Keep `cmd/main` Thin
 
 The `cmd/main` package builds the executable binary.
-Its `moon.pkg` declares `pkgtype(kind: "executable")` and imports `username/download_cli` as `@app`.
+Its `moon.pkg` declares `pkgtype(kind: "executable")`, imports `username/download_cli` as `@app`, and enables experimental packages for `async fn main`.
 
 Replace `cmd/main/moon.pkg`:
 
@@ -111,12 +119,14 @@ Replace `cmd/main/main.mbt`:
 :caption: cmd/main/main.mbt
 ```
 
+Declaring `async fn main` starts the async runtime automatically, and `argv[1:]` skips the program path at index 0.
+
 ## Step 7: Test the Pure Logic
 
 Argument parsing does no IO, so black-box tests need no network access.
 In `*_test.mbt` files, MoonBit imports the root package automatically as `@download_cli`.
 
-Create `cli_test.mbt`:
+Create `cli_test.mbt` in the module root:
 
 ```{literalinclude} /sources/cli-quickstart/cli_test.mbt
 :language: moonbit
@@ -158,7 +168,7 @@ Build a native binary:
 moon build --target native
 ```
 
-MoonBit writes the executable to `_build/native/debug/build/cmd/main/main.exe`.
+MoonBit writes the executable to `_build/native/debug/build/cmd/main/main.exe` (even on macOS and Linux).
 
 ## Next Steps
 

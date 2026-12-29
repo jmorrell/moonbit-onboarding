@@ -16,7 +16,7 @@ moon new wasm_demo
 cd wasm_demo
 ```
 
-Remove the starter `cmd/` executable directory and white-box test file that this guide does not use:
+Delete the starter `cmd/` directory and white-box test file:
 
 ```bash
 rm -rf cmd wasm_demo_wbtest.mbt
@@ -50,8 +50,8 @@ Replace `moon.pkg` to mark the package as a foreign library:
 :caption: moon.pkg
 ```
 
-`pkgtype(kind: "foreign_library")` tells MoonBit to emit a linked `.wasm` module exporting functions for a host runtime.
-In MoonBit 1.0, attach `#export_name("...")` directly to exported functions instead of using legacy `link.wasm-gc.exports` lists.
+`pkgtype(kind: "foreign_library")` tells MoonBit to emit a linked `.wasm` binary that exports functions to a host runtime.
+In the next step, you attach `#export_name("...")` directly to each exported function.
 
 ## Step 3: Write Exported MoonBit Functions
 
@@ -62,7 +62,8 @@ Replace `wasm_demo.mbt` with three exported numeric functions:
 :caption: wasm_demo.mbt
 ```
 
-Each `#export_name("...")` attribute publishes a non-generic `pub fn` under that exact name in the compiled `.wasm` module.
+Each `#export_name("...")` attribute publishes a non-generic `pub fn` under that exact name in the compiled `.wasm` binary.
+In `fib`, the `for` loop updates `i`, `a`, and `b` each step and returns `a` from `nobreak` when finished.
 Keep exported library functions free of `println` so the binary needs no extra host imports.
 
 ## Step 4: Test the MoonBit Package
@@ -102,9 +103,9 @@ ls -lh _build/wasm-gc/release/build/wasm_demo.wasm
 ```
 
 The `wasm-gc` target uses the host garbage collector and strips unused code.
-This release binary is about 275 bytes.
+With `moonc v1.0.0-rc2`, this release binary is 275 bytes.
 
-## Step 6: Call the Module from JavaScript
+## Step 6: Call the Exports from JavaScript
 
 Create `run.mjs` in the module root to load and call the `.wasm` exports:
 
@@ -127,7 +128,7 @@ fib(10) = 55
 clamp_score(120, 0, 100) = 100
 ```
 
-In a browser, pass the same `.wasm` bytes to `WebAssembly.instantiateStreaming(fetch("wasm_demo.wasm"))`.
+In a browser, stream and load the file with `WebAssembly.instantiateStreaming(fetch("wasm_demo.wasm"))`.
 To pass JavaScript strings directly without copying through linear memory, enable `"use-js-builtin-string": true` in `moon.pkg`.
 See [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md) for a full runnable string example.
 

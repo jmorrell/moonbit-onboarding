@@ -1,7 +1,7 @@
 # Modules, Packages, and Imports
 
-Build a multi-package MoonBit module (`username/greeter`) using only the stable standard library.
-This tutorial covers `moon.mod`, `moon.pkg`, package paths, aliases, `using`, visibility, typed errors, white-box tests, black-box tests, and `moon info`.
+Build a multi-package MoonBit module (`username/greeter`) using only the standard library.
+You will split code into packages, configure imports and visibility, handle typed errors, and write white-box and black-box tests.
 
 ## Step 1: Create the Module and Inspect `moon.mod`
 
@@ -12,19 +12,21 @@ moon new greeter
 cd greeter
 ```
 
-Replace `moon.mod` with the minimal module manifest below:
+Replace `moon.mod` with this module manifest:
 
 ```{literalinclude} /sources/create-module/moon.mod
 :language: moonbit
 :caption: moon.mod
 ```
 
-`moon.mod` defines the **module** root.
-It declares three core things for your project:
+`moon.mod` marks the **module** root and sets module-wide configuration:
 
-- `name`: the module identifier (`username/greeter`).
+- `name`: the module identifier (`username/greeter`), which prefixes every package import path inside the module.
 - `version`: the semantic version string.
-- `import`: external module dependencies added with `moon add` (none needed here).
+- `import` (omitted here): external module dependencies added with `moon add`.
+- `preferred_target` (optional): the default target used when you omit `--target`.
+
+Package-level imports and package options belong in each directory's `moon.pkg` file instead.
 
 Every package inside this module gets its import path from `name` plus its directory path:
 
@@ -53,8 +55,8 @@ greeter
 ## Step 2: Create a Subpackage (`format/`)
 
 A directory becomes a MoonBit **package** when it contains a `moon.pkg` file.
-All non-test `.mbt` files in the same package directory share one flat namespace.
-Sibling `.mbt` files call each other's private and public definitions directly with no per-file `import` lines.
+All non-test `.mbt` files in that directory share one flat namespace and one dependency list.
+Sibling `.mbt` files call each other's private and public definitions directly, so `.mbt` files have no per-file `import` statements.
 
 Create the `format` directory:
 
@@ -69,6 +71,8 @@ Create `format/moon.pkg`:
 :caption: format/moon.pkg
 ```
 
+`format/moon.pkg` imports nothing yet, but its presence tells `moon` that `format/` is a separate package.
+
 Create `format/format.mbt`:
 
 ```{literalinclude} /sources/create-module/format/format.mbt
@@ -77,12 +81,12 @@ Create `format/format.mbt`:
 ```
 
 Both `shout` and `badge` use `pub fn`, so other packages can call them.
-Functions without `pub` stay private to the `format` package.
+Functions without `pub` stay private to the `format` package, and `\{tag}` interpolates variables into string literals.
 
 ## Step 3: Import Packages in `moon.pkg`
 
-Dependencies between packages live in `moon.pkg`, not at the top of `.mbt` files.
-Both internal subpackages and standard library packages use the exact same `import` block.
+Declare every package dependency in `moon.pkg` so every `.mbt` file in the package shares the same imports.
+Internal subpackages and standard library packages go in the same `import` block.
 
 Replace the root `moon.pkg`:
 
@@ -91,17 +95,15 @@ Replace the root `moon.pkg`:
 :caption: moon.pkg
 ```
 
-This manifest shows four core import rules:
+These rules govern `moon.pkg` imports:
 
-- **Default alias:** The default alias is the last path segment.
-  `"moonbitlang/core/string"` is referenced as `@string` in `.mbt` files.
-- **Custom alias:** Add `@name` after the path string to override the default alias.
+- **Default alias:** The last path segment becomes the `@alias`.
+  Importing `"username/greeter/format"` exposes `@format.shout`, and `"moonbitlang/core/string"` exposes `@string`.
+- **Custom alias:** Add `@name` after the path to override the default.
   `"username/greeter/format" @fmt` binds the package to `@fmt` instead of `@format`.
-- **Test-only imports:** `import { ... } for "test"` applies only to black-box tests (`*_test.mbt`).
-  Use `for "wbtest"` for white-box tests (`*_wbtest.mbt`).
-- **Builtins and prelude:** Compiler builtins (`Int32`, `String`, `Bool`, `Unit`) work without an import.
-  So do `prelude` items (`Array`, `Option`, `Result`, `println`, `inspect`).
-  Every other `moonbitlang/core/*` package requires an explicit entry in `moon.pkg`.
+- **Test-only imports:** `import { ... } for "test"` applies only to black-box tests (`*_test.mbt`), and `for "wbtest"` applies only to white-box tests (`*_wbtest.mbt`).
+- **Builtins and prelude:** Builtins (`Int32`, `String`, `Bool`, `Unit`) and prelude items (`Array`, `Option`, `Result`, `println`, `inspect`, `assert_eq`) need no import.
+  Other `moonbitlang/core/*` packages require an entry in `moon.pkg`.
 
 ### Shortening Imported Names with `using`
 
@@ -127,7 +129,7 @@ Understanding `pub` versus `pub(all)` prevents the most common beginner compiler
 | `pub` | **Read-only:** callers can read fields and match patterns, but cannot construct or mutate values. |
 | `pub(all)` | **Fully public:** callers can read, construct, and mutate values freely. |
 
-A `pub struct` cannot be constructed outside its package.
+External packages cannot construct a `pub struct` directly.
 Use `pub struct` when you want callers to construct values only through your helper functions.
 Use `pub(all) struct` when callers should build struct literals directly.
 
@@ -138,19 +140,21 @@ MoonBit functions report recoverable failures with `suberror` and `raise`:
 - Call `raise EmptyName` to abort and return the error.
 - Handle errors at the call site with `try { ... } catch { ... }`.
 
-Replace `greeter.mbt` with the complete library implementation:
+Replace `greeter.mbt` with the library code:
 
 ```{literalinclude} /sources/create-module/greeter.mbt
 :language: moonbit
 :caption: greeter.mbt
 ```
 
-Notice how each visibility level works in `greeter.mbt`:
+Key details in `greeter.mbt`:
 
 - `clean_name` has no `pub` modifier, so only the root package can call it.
-- `Greeting` uses `pub(all) struct`, so tests and callers can construct `{ message: ..., repeat: ... }`.
-- `Summary` uses `pub struct`, so callers can read `summary.text` and `summary.count`, but must call `build_summary` to create one.
-- `pub extend ... with Eq::{equal, not_equal}` exposes the derived `Eq` methods outside the package.
+- `raw.trim()` returns a `StringView` slice, and `.to_owned()` converts it back into a `String`.
+- `Greeting` uses `pub(all) struct`, so callers can construct `{ message: ..., repeat: ... }` directly.
+- `Summary` uses `pub struct`, so callers read `summary.text` and `summary.count`, but call `build_summary` to construct one.
+- `#derive(Eq, Debug)` generates equality and debug implementations, and `pub extend` promotes `equal` and `not_equal` into dot-callable methods.
+- Inside `greet_many`, `greet(name)` propagates `GreetingError` automatically without a `try` block because `greet_many` also declares `raise GreetingError`.
 
 ## Step 5: White-Box Tests, Black-Box Tests, and Snapshots
 
@@ -181,6 +185,8 @@ Replace `greeter_test.mbt`:
 :caption: greeter_test.mbt
 ```
 
+`@test.assert_eq` comes from `moonbitlang/core/test` and works on types deriving `Eq` and `Debug`; builtin `assert_eq` requires `Show`.
+
 ### Snapshot Tests (`inspect`)
 
 `inspect(value, content="...")` compares `value`'s formatted string against `content`.
@@ -210,7 +216,7 @@ Replace `cmd/main/main.mbt`:
 :caption: cmd/main/main.mbt
 ```
 
-Run checks, tests, and the executable from the module root:
+Run checks, tests, and the executable from the module root (`--deny-warn` treats warnings as errors):
 
 ```bash
 moon check --deny-warn
@@ -249,7 +255,7 @@ Standard library packages under `moonbitlang/core/*` ship with the toolchain and
 ### Hiding Implementation Packages with `internal/`
 
 Place private subpackages inside a directory named `internal/`.
-Code in `username/greeter/internal/parser` can be imported only by `username/greeter` and its subpackages.
+Only `username/greeter` and its subpackages can import `username/greeter/internal/parser`.
 External modules cannot import any package under `internal/`.
 
 ## Next Steps

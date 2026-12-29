@@ -1,6 +1,6 @@
 # MoonBit for Go Developers
 
-A concise guide mapping Go concepts to MoonBit 1.0.
+Map Go modules, interfaces, error handling, and tests to MoonBit 1.0.
 
 ## Quick Comparison
 
@@ -23,7 +23,7 @@ Go developers already know MoonBit's core project model:
 - `moon.mod` matches `go.mod`: one module root, one module path (`owner/project`), and module-level external dependencies (`moon add`).
 - Every package directory with a `moon.pkg` file compiles its `.mbt` files as one shared namespace.
 - Sibling `.mbt` files in the same directory share private definitions directly without importing each other.
-- Packages under `internal/` can be imported only by their parent package and its subpackages.
+- Only the parent package and its subpackages can import packages under `internal/`.
 
 The main difference is where imports live.
 Do not write `import` blocks in `.mbt` files.
@@ -40,7 +40,7 @@ MoonBit uses lowercase names with explicit visibility modifiers:
 - `pub(all) struct` exports a constructible type.
 
 Variables are immutable by default (`let`).
-Use `let mut` only when a variable must be reassigned.
+Use `let mut` only when you need to reassign a variable.
 
 ## Sum Types (`enum`) and Exhaustive `match`
 
@@ -88,7 +88,7 @@ If you add a new variant to `Status`, the compiler flags every `match` expressio
 
 Go returns `(T, error)` and requires `if err != nil` at every call site.
 MoonBit checks errors in the function signature with `raise`.
-Unchecked errors propagate automatically inside `raise` functions, or you handle them inline with `catch`.
+Unhandled errors propagate automatically inside `raise` functions, or you handle them inline with `catch`.
 
 ```{code-block} go
 :caption: Go
@@ -134,8 +134,8 @@ pub fn safe_port(port : Int32) -> Int32 {
 
 ## Generics and Traits vs. Go Interfaces
 
-Go interfaces are satisfied implicitly when a type defines matching methods.
-MoonBit traits are declared explicitly with `trait` and satisfied explicitly with `impl`.
+A Go type satisfies an interface implicitly by defining matching methods.
+In MoonBit, declare interfaces with `trait` and implement them explicitly with `impl`.
 
 ```{code-block} go
 :caption: Go
@@ -159,11 +159,11 @@ pub(all) struct ServerConfig {
 
 ///|
 pub(open) trait Describable {
-  describe(Self) -> String
+  fn describe(Self) -> String
 }
 
 ///|
-pub impl Describable for ServerConfig with describe(self) {
+pub impl Describable for ServerConfig with fn describe(self) {
   "\{self.host}:\{self.port}"
 }
 
@@ -186,7 +186,7 @@ MoonBit uses two file suffixes:
 :class: top-level
 ///|
 test "black-box test checks public API" {
-  let cfg : @go.ServerConfig = { host: "127.0.0.1", port: 8080 }
+  let cfg : @go.ServerConfig = { host: "127.0.0.1", port: 8080, }
   inspect(@go.safe_port(0), content="8080")
   inspect(@go.print_summary(cfg), content="service=127.0.0.1:8080")
 }

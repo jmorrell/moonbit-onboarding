@@ -26,6 +26,7 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser; irm https://cli.moonbitlang
 ```
 
 The installer places `moon`, `moonc`, and `moonrun` in `$HOME/.moon/bin` and updates your `PATH`.
+`moon` is the build tool, `moonc` is the compiler, and `moonrun` runs WebAssembly binaries.
 Restart your terminal if `moon` is not found.
 
 Verify the installation:
@@ -85,24 +86,26 @@ hello
 | `cmd/main/main.mbt` | Program entry point containing `fn main`. |
 | `hello.mbt` | Starter source file for root library code. |
 | `hello_wbtest.mbt` | White-box test file with access to private items in the root package. |
-| `hello_test.mbt` | Black-box test file that tests the root package through `@hello`. |
-| `README.mbt.md` / `README.md` | Package README; `.mbt.md` files can contain checked MoonBit code blocks. |
+| `hello_test.mbt` | Black-box test file that tests the public API through the `@hello` package alias. |
+| `README.mbt.md` / `README.md` | Module README; `.mbt.md` files can contain checked MoonBit code blocks. |
 | `AGENTS.md` | Workspace guidance for AI coding agents working in this module. |
 | `LICENSE` | Default license file (`Apache-2.0`). |
 
-The hidden `.githooks/`, `.github/`, and `.gitignore` files configure Git defaults and CI checks.
+The hidden `.githooks/` and `.github/` directories and `.gitignore` configure Git hooks, ignores, and CI checks.
 
-## Modules and Packages in Two Sentences
+## Modules and Packages
 
-`moon.mod` marks the **module** root and declares module-level dependencies.
-Each `moon.pkg` directory is one **package** whose `.mbt` files share one flat namespace with no per-file `import` lines.
+`moon.mod` marks the **module** root and declares external module dependencies.
+Every directory with a `moon.pkg` file is one **package**, and its `.mbt` files share one flat namespace.
+You declare package imports once in `moon.pkg`, so `.mbt` files have no top-of-file `import` lines.
 
-## Top-Level Separators (`///|`)
+## Top-Level Block Separators (`///|`)
 
 Open `cmd/main/main.mbt`:
 
 ```{code-block} moonbit
 :caption: cmd/main/main.mbt
+:class: top-level
 ///|
 /// Entry point for the CLI or runnable program in this template.
 /// Keep main focused; move logic into the library package.
@@ -112,8 +115,8 @@ fn main {
 }
 ```
 
-`///|` marks the start of a top-level block in a `.mbt` file.
-`moon fmt` inserts `///|` before each top-level `fn`, `let`, `struct`, `enum`, `suberror`, `trait`, `impl`, or `test` block.
+`///|` is MoonBit's **top-level block separator**, allowing the compiler and IDE to parse each top-level declaration independently.
+`moon fmt` inserts `///|` automatically before each top-level `fn`, `let`, `struct`, `enum`, `suberror`, `trait`, `impl`, or `test` block.
 
 Follow two rules when writing `///|`:
 
@@ -124,6 +127,7 @@ Put `///|` above the doc comments and attributes for that declaration:
 
 ```{code-block} moonbit
 :caption: Example top-level block
+:class: top-level
 ///|
 /// Adds two 32-bit integers.
 pub fn add(a : Int32, b : Int32) -> Int32 {
@@ -153,13 +157,15 @@ Run all tests in the module:
 moon test
 ```
 
+The starter template has no test blocks yet, so `moon test` reports 0 tests until you add one.
+
 Format all `.mbt`, `moon.mod`, and `moon.pkg` files:
 
 ```bash
 moon fmt
 ```
 
-Type-check the module without emitting final artifacts:
+Type-check the module without building binaries:
 
 ```bash
 moon check

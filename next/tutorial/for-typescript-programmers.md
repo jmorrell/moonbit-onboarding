@@ -1,6 +1,6 @@
 # MoonBit for TypeScript Developers
 
-A concise guide mapping TypeScript concepts to MoonBit 1.0.
+Map common TypeScript syntax, types, and project files to MoonBit 1.0.
 
 ## Quick Comparison
 
@@ -14,6 +14,7 @@ A concise guide mapping TypeScript concepts to MoonBit 1.0.
 | Nullable value | `User \| undefined` | `User?` (`Option[User]`: `Some(u)` or `None`) |
 | Object shape | `interface` / `type` | `struct` |
 | Discriminated union | `type S = ... \| ...` | `enum` with exhaustive `match` |
+| Errors | `throw` / `try...catch` | `suberror` + `raise` + `catch` |
 | Package manifest | `package.json` | `moon.mod` (module) + `moon.pkg` (package) |
 | Imports | `import { f } from "./mod"` | `import { "mod/pkg" }` in `moon.pkg` + `@pkg.f` |
 | Build targets | JS runtimes | `wasm-gc`, `wasm`, `js`, `native` |
@@ -21,7 +22,7 @@ A concise guide mapping TypeScript concepts to MoonBit 1.0.
 ## Variables and Primitive Types
 
 Bindings are immutable by default.
-Add `mut` when a variable must be reassigned.
+Add `mut` when you need to reassign a variable.
 
 ```{code-block} typescript
 :caption: TypeScript
@@ -93,6 +94,8 @@ pub fn describe_state(state : ApiState) -> String {
   }
 }
 ```
+
+`pub(all)` lets other packages construct these types; plain `pub` makes fields read-only outside the package.
 
 ## Nullability (`T?` and `Option`)
 
@@ -201,7 +204,7 @@ MoonBit organizes code by package directories:
 MoonBit includes a built-in test runner and snapshot testing:
 
 ```{code-block} moonbit
-:caption: MoonBit
+:caption: White-box test (app_wbtest.mbt)
 :class: top-level
 ///|
 test "pipeline_demo doubles and adds one" {
@@ -209,6 +212,7 @@ test "pipeline_demo doubles and adds one" {
 }
 ```
 
+Put white-box tests in `*_wbtest.mbt` and black-box tests (using `@pkg.`) in `*_test.mbt`.
 Run tests with `moon test`, and update snapshots with `moon test --update`.
 Compile the same module to JavaScript (`--target js`), WebAssembly (`--target wasm-gc`), or native binaries (`--target native`).
 

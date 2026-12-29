@@ -15,6 +15,7 @@ This module uses `supported_targets` to keep target-specific packages separate:
 - `frontend/moon.pkg` sets `supported_targets = "js"` for the JavaScript target.
 - `backend/moon.pkg` sets `supported_targets = "native"` for the native target.
 
+Prefixing target names with `+` enables each target; a single name like `"js"` restricts a package to one target.
 Both `frontend/` and `backend/` also declare `pkgtype(kind: "executable")`.
 
 ## Prerequisites
@@ -85,11 +86,12 @@ Create `shared/task.mbt` to define the request, error, response, and validator:
 :caption: shared/task.mbt
 ```
 
-This file uses three MoonBit features:
+Key features in `shared/task.mbt`:
 
 - `suberror` defines the typed error `TitleValidationError`, which functions `raise` and callers handle with `catch`.
-- `#derive(Eq, ToJson, FromJson)` generates equality and JSON conversion methods from each type definition.
-- `pub extend` exposes derived trait methods so importing packages can call them.
+- `#derive(Eq, ToJson, FromJson)` generates equality and JSON conversion implementations from each type definition.
+- `pub extend` promotes derived trait implementations into dot-callable methods (such as `request.to_json()`) for importing packages.
+- `request.title.trim().to_owned()` trims whitespace into a `StringView` and converts it back to a `String`.
 
 Create `shared/shared_test.mbt` to verify validation rules, JSON encoding, and warning text:
 
@@ -101,7 +103,7 @@ Create `shared/shared_test.mbt` to verify validation rules, JSON encoding, and w
 ## Step 3: Create the Frontend Package (`js`)
 
 The `frontend` package runs in the browser and compiles only for the `js` target.
-It uses Rabbita for state management and HTTP calls.
+It uses Rabbita (a MoonBit browser UI library) for state updates and HTTP requests.
 
 Create `frontend/moon.pkg`:
 
@@ -122,7 +124,7 @@ Create `frontend/main.mbt` to validate input locally, post JSON to `/submit`, an
 ## Step 4: Create the Backend Package (`native`)
 
 The `backend` package compiles only for the `native` target.
-It serves the HTML page, serves the compiled JavaScript bundle, and handles `POST /submit`.
+It serves the HTML page and compiled JavaScript bundle, and handles `POST /submit`.
 
 Create `backend/moon.pkg`:
 
@@ -132,7 +134,7 @@ Create `backend/moon.pkg`:
 ```
 
 `moonbitlang/core/async` ships with the standard library, so you do not need `moon add`.
-Its API is still experimental before 1.0 stability, so add `options("allow-experimental-packages": true)`.
+Its API is marked experimental, so add `options("allow-experimental-packages": true)` to opt in.
 
 Create `backend/index.html` to load the compiled frontend bundle:
 
@@ -147,6 +149,8 @@ Create `backend/main.mbt` to serve static files and validate incoming JSON reque
 :language: moonbit
 :caption: backend/main.mbt
 ```
+
+In `send_file`, `..` is the cascade operator: it chains multiple method calls on `conn`.
 
 ## Step 5: Build and Run the App
 

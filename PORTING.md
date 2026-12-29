@@ -1,7 +1,7 @@
 # Porting Into `moonbitlang/moonbit-docs`
 
-This repository uses the exact Sphinx, MyST, `_ext/`, `next/tutorial/`, and `next/sources/` layout of [`moonbitlang/moonbit-docs`](https://github.com/moonbitlang/moonbit-docs).
-Porting these onboarding pages into `moonbitlang/moonbit-docs` requires zero format conversion.
+This repository uses the Sphinx, MyST, `_ext/`, `next/tutorial/`, and `next/sources/` layout from [`moonbitlang/moonbit-docs`](https://github.com/moonbitlang/moonbit-docs).
+Copy the Markdown and source files directly without converting their format.
 
 ## 1. File Mapping (1:1 Drop-In)
 

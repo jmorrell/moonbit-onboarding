@@ -1,6 +1,6 @@
 # MoonBit for Rust Developers
 
-A concise guide mapping Rust concepts to MoonBit 1.0.
+Map Rust ownership, visibility, traits, errors, and module layout to MoonBit 1.0.
 
 ## Quick Comparison
 
@@ -21,8 +21,7 @@ A concise guide mapping Rust concepts to MoonBit 1.0.
 ## Memory Model and Bindings
 
 MoonBit has no borrow checker, lifetimes, or `&mut` references.
-The host garbage collector manages memory on `wasm-gc` and `js`.
-MoonBit's runtime manages memory on `native` and `wasm`.
+Memory uses the host garbage collector on `wasm-gc` and `js`, or MoonBit's runtime on `native` and `wasm`.
 
 Bindings match Rust's mutability rules: immutable by default with `let`, mutable with `let mut`.
 
@@ -91,7 +90,7 @@ pub fn issue_token(value : String) -> Token {
 }
 ```
 
-External callers can write `{ x: 3, y: 4 } : @pkg.Point` and read `token.value`, but must call `@pkg.issue_token("abc")` to create a `Token`.
+External callers can write `@pkg.Point::{ x: 3, y: 4 }` and read `token.value`, but must call `@pkg.issue_token("abc")` to create a `Token`.
 
 ## Generics and Traits
 
@@ -128,14 +127,16 @@ pub fn[T : Show] format_pair(a : T, b : T) -> String {
 
 ///|
 pub(open) trait Renderable {
-  render(Self) -> String
+  fn render(Self) -> String
 }
 
 ///|
-pub impl Renderable for Point with render(self) {
+pub impl Renderable for Point with fn render(self) {
   "point(\{self.x}, \{self.y})"
 }
 ```
+
+Call trait methods via `Renderable::render(p)` or a `[T : Renderable]` bound; add `pub extend` to expose dot-call syntax.
 
 ## Checked Errors (`suberror`, `raise`, `catch`)
 
@@ -193,7 +194,7 @@ MoonBit derives package structure from directories:
 - `moon.mod` plays the role of `Cargo.toml` for module metadata and external dependencies (`moon add`).
 - Every directory with a `moon.pkg` file is one package; sibling `.mbt` files in that directory share one flat namespace.
 - Declare package dependencies once in `moon.pkg`, then qualify calls with `@alias.item` (or shorten locally with `using @alias {item}`).
-- Top-level declarations are separated by `///|` markers managed by `moon fmt`.
+- `moon fmt` places a top-level block separator (`///|`) before each top-level declaration.
 
 ## Next Steps
 

@@ -1,10 +1,10 @@
 ///|
 test "shared validation and json contract" {
-  let ok_request = @shared.SubmitTitleRequest::{ title: "Write docs" }
+  let ok_request = @shared.SubmitTitleRequest::{ title: "Write docs", }
   @shared.validate_request(ok_request)
 
   let empty_warning = try {
-    @shared.validate_request(@shared.SubmitTitleRequest::{ title: "   " })
+    @shared.validate_request(@shared.SubmitTitleRequest::{ title: "   ", })
     "unexpected"
   } catch {
     err => @shared.warning_text(err)

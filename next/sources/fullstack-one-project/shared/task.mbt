@@ -28,7 +28,9 @@ pub extend TitleValidationError with Eq::{not_equal, equal}
 pub extend TitleValidationError with ToJson::{to_json}
 
 ///|
-pub extend TitleValidationError with @moonbitlang/core/json.FromJson::{from_json}
+pub extend TitleValidationError with @moonbitlang/core/json.FromJson::{
+  from_json,
+}
 
 ///|
 #derive(Eq, ToJson, FromJson)
@@ -71,7 +73,7 @@ pub fn warning_text(err : TitleValidationError) -> String {
 }
 
 ///|
-pub impl Show for SubmitTitleResponse with output(self, logger) {
+pub impl Show for SubmitTitleResponse with fn output(self, logger) {
   let text = match self {
     Accepted(title) => "accepted: \{title}"
     ValidationError(err) => "validation_error: \{warning_text(err)}"

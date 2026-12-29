@@ -7,26 +7,24 @@ This guide compares both targets and shows how to pass JavaScript strings direct
 
 | Feature | `wasm` (Linear Memory) | `wasm-gc` (Host GC) |
 | --- | --- | --- |
-| Memory and GC model | MoonBit compiles its own heap and allocator into linear memory | Host engine manages MoonBit structs and arrays as native Wasm GC types |
+| Memory and GC model | MoonBit compiles its own heap and allocator into linear memory | Host engine manages MoonBit structs and arrays as WebAssembly GC types |
 | Numeric binary (`wasm_demo.wasm`) | 323 bytes | 275 bytes |
 | String binary (`wasm_strings.wasm`) | 16,176 bytes | 8,505 bytes |
 | Runtime support | Wasmtime, Wasmer, WASI, older browsers, and Node.js | Node.js 22+, Deno, Cloudflare Workers, Chrome 119+, Firefox 120+, Safari 18.2+ |
 | JS string interop | Encode and decode through linear memory | Direct JS string passing via `use-js-builtin-string` |
-| Best use cases | Standalone WASI modules and non-JS runtimes | Browser apps, edge workers, and JS host libraries |
+| Best use cases | Standalone WASI binaries and non-JS runtimes | Browser apps, edge workers, and JS host libraries |
 
-Binary sizes above were measured with `moonc v1.0.0-rc2` using `--release` and `pkgtype(kind: "foreign_library")`.
+`moonc v1.0.0-rc2` built the binaries above with `--release` and `pkgtype(kind: "foreign_library")`.
 
 ## How Linear `wasm` Works
 
 The `wasm` target uses standard WebAssembly linear memory (a flat byte array).
 MoonBit compiles its own memory allocator and reference-counting runtime into your `.wasm` file.
-Because the module manages its own memory, it does not need a host garbage collector.
+Because the `.wasm` binary manages its own memory, it does not need a host garbage collector.
 This makes `wasm` portable across standalone runtimes such as Wasmtime, Wasmer, and WASI hosts.
 
-The trade-off is binary size and JavaScript interop cost.
-Your `.wasm` binary carries the MoonBit runtime alongside your code.
-In the `wasm_strings` example below, the linear `wasm` release build is 16,176 bytes.
-That is nearly twice the size of the `wasm-gc` build (8,505 bytes).
+Carrying that runtime increases binary size and JavaScript interop cost.
+In the `wasm_strings` walkthrough, the linear `wasm` binary is 16,176 bytes versus 8,505 bytes for `wasm-gc`.
 
 ## How `wasm-gc` Works
 
@@ -64,9 +62,10 @@ At load time, JavaScript passes two options to `WebAssembly.instantiate`:
 { builtins: ["js-string"], importedStringConstants: "_" }
 ```
 
-The `builtins` option supplies `wasm:js-string` functions (`length`, `charCodeAt`, `equals`, and `fromCharCodeArray`).
-The `importedStringConstants` option injects string literals from the `"_"` import namespace as JS strings.
-The compiled module has no linear memory import or export.
+- `builtins: ["js-string"]` supplies the `wasm:js-string` host operations (`length`, `charCodeAt`, `equals`, and `fromCharCodeArray`).
+- `importedStringConstants: "_"` matches the `"_"` namespace `moonc` emits for string literals and loads them as JS strings.
+
+With both options enabled, the `.wasm` binary needs no linear memory and no custom JavaScript imports.
 
 ## Walkthrough: Direct Strings in `wasm-gc`
 
@@ -86,7 +85,7 @@ moon new wasm_strings
 cd wasm_strings
 ```
 
-Remove the starter executable directory and white-box test file:
+Delete the starter `cmd/` directory and white-box test file:
 
 ```bash
 rm -rf cmd wasm_strings_wbtest.mbt
@@ -112,7 +111,7 @@ Replace `moon.mod` to set `preferred_target = "wasm-gc"`:
 :caption: moon.mod
 ```
 
-Replace `moon.pkg` to mark the package as a foreign library and enable JS string builtins:
+Replace `moon.pkg` to emit a linked `.wasm` binary (`foreign_library`) and enable JS string builtins:
 
 ```{literalinclude} /sources/wasm-strings/moon.pkg
 :language: moonbit
@@ -164,16 +163,16 @@ _build/wasm-gc/release/build/wasm_strings.wasm
 With `moonc v1.0.0-rc2`, this binary is 8,505 bytes.
 The same package compiled with `--target wasm --release` is 16,176 bytes.
 
-### Step 6: Call the Module from JavaScript
+### Step 6: Call the Exports from JavaScript
 
-Create `run.mjs` to instantiate the module with JS string builtins and call both exports directly:
+Create `run.mjs` in the module root to load the `.wasm` binary with JS string builtins and call both exports:
 
 ```{literalinclude} /sources/wasm-strings/run.mjs
 :language: javascript
 :caption: run.mjs
 ```
 
-Notice that `run.mjs` contains no `TextEncoder`, no `TextDecoder`, and no linear memory access.
+`run.mjs` uses no `TextEncoder`, `TextDecoder`, or linear memory buffers.
 Run the script with Node.js:
 
 ```bash
@@ -199,6 +198,6 @@ The emoji surrogate pair in `"  MoonBit 🚀  "` crosses the boundary intact.
 
 ## Next Steps
 
-- Build a minimal numeric module in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md).
+- Build a minimal numeric `.wasm` library in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md).
 - Read the [FFI and Wasm Exports Reference](https://docs.moonbitlang.com/en/latest/language/ffi.html).
 - Read the [Package Link Options Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options).
