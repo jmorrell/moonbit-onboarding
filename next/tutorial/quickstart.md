@@ -75,6 +75,11 @@ Today's `moon new` also creates a root library package, `cmd/main/`, test files,
 
 ## What `moon new` Generates
 
+### `AGENTS.md` (Agent Guide)
+
+`AGENTS.md` gives AI coding agents MoonBit conventions, `///|` block-style rules, and verification commands (`moon check`, `moon test`, `moon fmt`, `moon info`).
+See [Working with Coding Agents](./using-agents.md) for details.
+
 ### `moon.mod` (Module Manifest)
 
 ```{literalinclude} /sources/quickstart/moon.mod
@@ -119,13 +124,28 @@ The filename `main.mbt` is a convention, not a special name.
 `pkgtype(kind: "executable")` looks for `fn main` in any `.mbt` file in the directory.
 All `.mbt` files in the same directory share one namespace.
 
-The `///|` line is a **top-level block separator** that splits declarations for the compiler, IDE, and coding agents.
-You do not need to type it by hand; `moon fmt` inserts `///|` automatically between top-level declarations.
+## Top-Level Block Separators (`///|`)
 
-### `AGENTS.md` (Agent Guide)
+The `///|` line at the top of `main.mbt` is MoonBit's **top-level block separator**.
+It splits top-level declarations so the compiler, IDE, and coding agents can parse and edit blocks independently.
+You do not need to type it by hand; `moon fmt` inserts `///|` automatically before each top-level declaration.
 
-`AGENTS.md` gives AI coding agents MoonBit conventions, `///|` block-style rules, and verification commands (`moon check`, `moon test`, `moon fmt`, `moon info`).
-See [Working with Coding Agents](./using-agents.md) for details.
+Follow two rules when you write `///|`:
+
+- Never place `///|` inside a function body or nested block.
+- Never place `///|` between a `///` doc comment or `#derive(...)` attribute and its declaration.
+
+Put `///|` above the doc comments and attributes for that declaration:
+
+```{code-block} moonbit
+:caption: Example top-level block
+:class: top-level
+///|
+/// Adds two 32-bit integers.
+pub fn add(a : Int32, b : Int32) -> Int32 {
+  a + b
+}
+```
 
 ## Run, Test, and Format
 
