@@ -15,6 +15,7 @@ Start here if you have never written MoonBit before.
 Build real artifacts for specific deployment targets.
 
 - [Compile to WebAssembly (WasmGC)](./tutorial/wasm-quickstart.md): Export MoonBit functions to `.wasm` and call them from JavaScript.
+- [WebAssembly Linear vs. WasmGC](./tutorial/wasm-vs-wasm-gc.md): Compare `wasm` and `wasm-gc`, and pass JS strings directly without encoding.
 - [Native CLI Quickstart](./tutorial/cli-quickstart.md): Build a native command-line tool with argument parsing and async HTTP.
 - [Fullstack in One Module](./tutorial/fullstack-one-project.md): Share one validation package between a `js` frontend and a `native` backend.
 

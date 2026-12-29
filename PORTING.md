@@ -12,6 +12,7 @@ Copy the tutorial pages and backing source projects directly:
 | `next/tutorial/quickstart.md` | `next/tutorial/quickstart.md` | Add new page |
 | `next/tutorial/create-module.md` | `next/tutorial/create-module.md` | Add new page |
 | `next/tutorial/wasm-quickstart.md` | `next/tutorial/wasm-quickstart.md` | Add new page |
+| `next/tutorial/wasm-vs-wasm-gc.md` | `next/tutorial/wasm-vs-wasm-gc.md` | Add new page |
 | `next/tutorial/cli-quickstart.md` | `next/tutorial/cli-quickstart.md` | Replace existing page |
 | `next/tutorial/fullstack-one-project.md` | `next/tutorial/fullstack-one-project.md` | Replace existing page |
 | `next/tutorial/for-typescript-programmers.md` | `next/tutorial/for-typescript-programmers.md` | Add new page |
@@ -19,6 +20,7 @@ Copy the tutorial pages and backing source projects directly:
 | `next/tutorial/for-go-programmers.md` | `next/tutorial/for-go-programmers.md` | Replace or link alongside `next/tutorial/for-go-programmers/` |
 | `next/sources/create-module/` | `next/sources/create-module/` | Add new source project |
 | `next/sources/wasm-quickstart/` | `next/sources/wasm-quickstart/` | Add new source project |
+| `next/sources/wasm-strings/` | `next/sources/wasm-strings/` | Add new source project |
 | `next/sources/cli-quickstart/` | `next/sources/cli-quickstart/` | Replace existing source project |
 | `next/sources/fullstack-one-project/` | `next/sources/fullstack-one-project/` | Replace existing source project |
 | `next/sources/cheatsheets/` | `next/sources/cheatsheets/` | Optional: keep in CI to verify cheatsheet snippets |
@@ -61,6 +63,7 @@ Add the new pages to the `{toctree}` block in `next/tutorial/index.md`:
 quickstart
 create-module
 wasm-quickstart
+wasm-vs-wasm-gc
 cli-quickstart
 fullstack-one-project
 for-typescript-programmers
@@ -74,7 +77,7 @@ Update the landing links in `next/tutorial/index.md` (and `next/index.md` if des
 
 ## 4. Register Source Checks and Refresh i18n
 
-1. Add `next/sources/create-module`, `next/sources/wasm-quickstart`, and (optionally) `next/sources/cheatsheets` to `moonbit-docs`'s `justfile` / CI source-check targets.
+1. Add `next/sources/create-module`, `next/sources/wasm-quickstart`, `next/sources/wasm-strings`, and (optionally) `next/sources/cheatsheets` to `moonbit-docs`'s `justfile` / CI source-check targets.
 2. Refresh gettext translation catalogs (`locales/`) from the `moonbit-docs` root:
 
 ```bash

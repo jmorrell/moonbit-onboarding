@@ -41,6 +41,22 @@ echo "=== 2. wasm-quickstart (wasm-gc + Node.js) ==="
 )
 
 echo ""
+echo "=== 2b. wasm-strings (wasm-gc JS string builtins + Node.js) ==="
+(
+  cd "$SOURCES/wasm-strings"
+  moon check --deny-warn --target wasm-gc
+  moon test --deny-warn --target wasm-gc
+  moon build --target wasm-gc --release
+  node_out="$(node run.mjs)"
+  echo "$node_out"
+  expected=$'Hello, MoonBit 🚀!\nHello, stranger!\nwasm-gc-strings'
+  if [[ "$node_out" != "$expected" ]]; then
+    echo "Unexpected Node.js WasmGC string output!" >&2
+    exit 1
+  fi
+)
+
+echo ""
 echo "=== 3. cli-quickstart (native) ==="
 (
   cd "$SOURCES/cli-quickstart"

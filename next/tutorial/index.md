@@ -10,6 +10,7 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 ## Target How-To Guides
 
 - [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md)
+- [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md)
 - [Native CLI Quickstart](./cli-quickstart.md)
 - [Fullstack in One Module](./fullstack-one-project.md)
 
@@ -24,6 +25,7 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 quickstart
 create-module
 wasm-quickstart
+wasm-vs-wasm-gc
 cli-quickstart
 fullstack-one-project
 for-typescript-programmers
