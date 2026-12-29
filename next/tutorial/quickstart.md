@@ -114,6 +114,8 @@ The split helps when a project grows into multiple packages; see [Modules, Packa
 
 ### `main.mbt` (Source File)
 
+Now we get to actual MoonBit code.
+
 ```{literalinclude} /sources/quickstart/main.mbt
 :language: moonbit
 :caption: main.mbt
