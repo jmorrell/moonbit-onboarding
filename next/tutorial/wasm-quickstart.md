@@ -135,6 +135,5 @@ See [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md) for a full runnable st
 ## Next Steps
 
 - Compare linear `wasm` with `wasm-gc` and JS string builtins in [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md).
-- Read the [FFI and Wasm Exports Reference](https://docs.moonbitlang.com/en/latest/language/ffi.html) and [Package Link Options Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options).
-- Build a native command-line tool in [Native CLI Quickstart](./cli-quickstart.md).
 - Share one package between a `js` browser app and a `native` backend in [Fullstack in One Module](./fullstack-one-project.md).
+- Read the [FFI and Wasm Exports Reference](https://docs.moonbitlang.com/en/latest/language/ffi.html) and [Package Link Options Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options).

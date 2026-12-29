@@ -9,9 +9,10 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 
 ## Target Guides
 
+- [Native CLI Quickstart](./cli-quickstart.md): Build a native CLI with argument parsing and async HTTP.
+- [Build an HTTP Server](./http-server.md): Serve a native JSON API with zero external dependencies.
 - [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md): Export MoonBit functions to `.wasm` and call them from JavaScript.
 - [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md): Compare `wasm` and `wasm-gc`, and pass JavaScript strings without linear-memory buffers.
-- [Native CLI Quickstart](./cli-quickstart.md): Build a native CLI with argument parsing and async HTTP.
 - [Fullstack in One Module](./fullstack-one-project.md): Share one validation package between a `js` frontend and a `native` backend.
 
 ## Coming From Another Language
@@ -24,9 +25,10 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 :hidden:
 quickstart
 create-module
+cli-quickstart
+http-server
 wasm-quickstart
 wasm-vs-wasm-gc
-cli-quickstart
 fullstack-one-project
 for-typescript-programmers
 for-rust-programmers

@@ -260,6 +260,6 @@ External modules cannot import any package under `internal/`.
 
 ## Next Steps
 
-- Build a tiny `.wasm` library in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md).
 - Build a native CLI in [Native CLI Quickstart](./cli-quickstart.md).
+- Serve a native JSON API in [Build an HTTP Server](./http-server.md).
 - Read the full [Packages Reference](https://docs.moonbitlang.com/en/latest/language/packages.html), [Module Manifest Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/module.html), and [Package Manifest Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html).

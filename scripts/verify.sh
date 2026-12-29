@@ -65,6 +65,15 @@ echo "=== 3. cli-quickstart (native) ==="
 )
 
 echo ""
+echo "=== 3b. http-server (native) ==="
+(
+  cd "$SOURCES/http-server"
+  moon check --deny-warn --target native
+  moon test --deny-warn --target native
+  moon fmt --check
+)
+
+echo ""
 echo "=== 4. fullstack-one-project (all targets) ==="
 (
   cd "$SOURCES/fullstack-one-project"

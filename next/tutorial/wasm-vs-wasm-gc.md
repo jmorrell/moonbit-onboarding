@@ -198,6 +198,6 @@ The emoji surrogate pair in `"  MoonBit 🚀  "` crosses the boundary intact.
 
 ## Next Steps
 
-- Build a minimal numeric `.wasm` library in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md).
+- Share one package between a `js` browser app and a `native` backend in [Fullstack in One Module](./fullstack-one-project.md).
 - Read the [FFI and Wasm Exports Reference](https://docs.moonbitlang.com/en/latest/language/ffi.html).
 - Read the [Package Link Options Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options).

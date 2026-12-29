@@ -172,5 +172,5 @@ MoonBit writes the executable to `_build/native/debug/build/cmd/main/main.exe` (
 
 ## Next Steps
 
-- Share one library package across `js` and `native` targets in [Fullstack in One Module](./fullstack-one-project.md).
+- Serve a native JSON API in [Build an HTTP Server](./http-server.md).
 - Read the [Moon CLI Commands Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html) and [Async Reference](https://docs.moonbitlang.com/en/latest/language/async-experimental.html).
