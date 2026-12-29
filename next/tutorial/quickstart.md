@@ -95,7 +95,7 @@ This starter project has no external dependencies yet.
 ```
 
 Unlike TypeScript, Rust, Python, or Go, MoonBit `.mbt` files do not have `import` lines at the top.
-Instead, each directory defines its shared imports and package settings in one `moon.pkg` file.
+Instead, each directory defines its shared imports in one `moon.pkg` file.
 
 `moon.pkg` has two roles:
 
@@ -103,9 +103,6 @@ Instead, each directory defines its shared imports and package settings in one `
    All `.mbt` files in that folder compile together as one namespace.
 2. It configures the package and lists its folder-wide imports.
    Here, `pkgtype(kind: "executable")` tells `moon` to build a runnable program instead of a library.
-
-A library package with no imports yet has an **empty** `moon.pkg` file.
-That empty file is normal.
 
 Having both `moon.mod` and `moon.pkg` can feel redundant in a one-file project.
 The split helps when a project grows into multiple packages; see [Modules, Packages, and Imports](./create-module.md).
@@ -122,46 +119,13 @@ The filename `main.mbt` is a convention, not a special name.
 `pkgtype(kind: "executable")` looks for `fn main` in any `.mbt` file in the directory.
 All `.mbt` files in the same directory share one namespace.
 
-The hidden `.gitignore` file tells Git which build directories to ignore.
+The `///|` line is a **top-level block separator** that splits declarations for the compiler, IDE, and coding agents.
+You do not need to type it by hand; `moon fmt` inserts `///|` automatically between top-level declarations.
 
 ### `AGENTS.md` (Agent Guide)
 
 `AGENTS.md` gives AI coding agents MoonBit conventions, `///|` block-style rules, and verification commands (`moon check`, `moon test`, `moon fmt`, `moon info`).
 See [Working with Coding Agents](./using-agents.md) for details.
-
-## Top-Level Block Separators (`///|`)
-
-Open `main.mbt`:
-
-```{code-block} moonbit
-:caption: main.mbt
-:class: top-level
-///|
-fn main {
-  println("Hello, MoonBit!")
-}
-```
-
-`///|` is MoonBit's **top-level block separator**.
-It lets the compiler and IDE parse each top-level declaration independently.
-`moon fmt` inserts `///|` automatically before each top-level `fn`, `let`, `struct`, `enum`, `suberror`, `trait`, `impl`, or `test` block.
-
-Follow two rules when you write `///|`:
-
-- Never place `///|` inside a function body or nested block.
-- Never place `///|` between a `///` doc comment or `#derive(...)` attribute and its declaration.
-
-Put `///|` above the doc comments and attributes for that declaration:
-
-```{code-block} moonbit
-:caption: Example top-level block
-:class: top-level
-///|
-/// Adds two 32-bit integers.
-pub fn add(a : Int32, b : Int32) -> Int32 {
-  a + b
-}
-```
 
 ## Run, Test, and Format
 
