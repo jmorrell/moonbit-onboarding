@@ -62,6 +62,7 @@ cd hello
 ```text
 hello
 ├── .gitignore
+├── AGENTS.md
 ├── moon.mod
 ├── moon.pkg
 └── main.mbt
@@ -69,7 +70,7 @@ hello
 
 ```{note}
 This prototype assumes a minimal `moon new` template.
-Today's `moon new` also creates a root library package, `cmd/main/`, test files, `AGENTS.md`, and Git or CI files.
+Today's `moon new` also creates a root library package, `cmd/main/`, test files, and Git or CI files.
 ```
 
 ## What `moon new` Generates
@@ -117,6 +118,11 @@ The filename `main.mbt` is a convention, not a special name.
 All `.mbt` files in the same directory share one namespace.
 
 The hidden `.gitignore` file tells Git which build directories to ignore.
+
+### `AGENTS.md` (Agent Guide)
+
+`AGENTS.md` gives AI coding agents MoonBit conventions, `///|` block-style rules, and verification commands (`moon check`, `moon test`, `moon fmt`, `moon info`).
+See [Working with Coding Agents](./using-agents.md) for details.
 
 ## Top-Level Block Separators (`///|`)
 
