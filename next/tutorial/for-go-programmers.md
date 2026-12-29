@@ -16,7 +16,7 @@ Map Go modules, interfaces, error handling, and tests to MoonBit 1.0.
 | Interfaces / Traits | Implicit structural `interface` | Explicit `trait` + `impl` |
 | Tests | `foo_test.go` (`package foo` / `foo_test`) | `foo_wbtest.mbt` (white-box) / `foo_test.mbt` (black-box) |
 
-## Shared Module and Package Philosophy
+## Modules and Packages
 
 Go developers already know MoonBit's core project model:
 

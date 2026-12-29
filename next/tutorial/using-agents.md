@@ -172,7 +172,7 @@ trait.
 
 The `derive` output also notes that `moon fmt` migrates older trailing `derive(...)` syntax.
 
-## Run the Fast Verification Loop
+## Verify and Format Changes
 
 Ask your agent to run this loop after every code edit:
 

@@ -48,7 +48,7 @@ Update the toolchain later with:
 moon upgrade
 ```
 
-## Create Your First Module
+## Create a Module
 
 Create a new module named `hello` and enter its directory:
 
@@ -83,7 +83,7 @@ hello
 └── moon.pkg
 ```
 
-## Understand Every Generated File
+## What `moon new` Generates
 
 | Path | Role |
 | --- | --- |
@@ -143,7 +143,7 @@ pub fn add(a : Int32, b : Int32) -> Int32 {
 }
 ```
 
-## Run the Core Commands
+## Run, Test, and Format
 
 Run these four commands from the `hello` module root.
 
