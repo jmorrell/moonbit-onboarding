@@ -63,29 +63,8 @@ Every package derives its import path from `name` in `moon.mod` plus its directo
 
 - The root directory is `<module-name>`.
 - A `format/` subdirectory with a `moon.pkg` file is `<module-name>/format`.
-- The `cmd/main/` directory is `<module-name>/cmd/main`.
 
 Wherever a `moon.pkg` file imports `username/greeter` below, substitute the exact `name` from your `moon.mod`.
-
-After all steps, your module layout looks like this:
-
-```text
-greeter
-├── .gitignore
-├── AGENTS.md
-├── cmd
-│   └── main
-│       ├── main.mbt
-│       └── moon.pkg
-├── format
-│   ├── format.mbt
-│   └── moon.pkg
-├── greeter.mbt
-├── greeter_test.mbt
-├── greeter_wbtest.mbt
-├── moon.mod
-└── moon.pkg
-```
 
 ## Step 2: Create a Subpackage (`format/`)
 
@@ -300,6 +279,26 @@ Here is the generated file for the root package:
 ```
 
 Check `pkg.generated.mbti` in pull requests to spot accidental API changes.
+
+Your finished module layout looks like this:
+
+```text
+greeter
+├── .gitignore
+├── AGENTS.md
+├── cmd
+│   └── main
+│       ├── main.mbt
+│       └── moon.pkg
+├── format
+│   ├── format.mbt
+│   └── moon.pkg
+├── greeter.mbt
+├── greeter_test.mbt
+├── greeter_wbtest.mbt
+├── moon.mod
+└── moon.pkg
+```
 
 ## Step 7: External Dependencies and `internal/` Packages
 
