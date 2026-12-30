@@ -13,11 +13,11 @@ Run `moon info` to generate a compact `pkg.generated.mbti` interface file for ea
 An agent can read `.mbti` files instead of scanning every `.mbt` file in the module.
 After a refactor, run `git diff '*.mbti'` to confirm that public APIs did not change unexpectedly.
 
-Here is the generated interface for `username/greeter`:
+Here is the generated interface for `username/greeter/greet`:
 
-```{literalinclude} /sources/create-module/pkg.generated.mbti
+```{literalinclude} /sources/create-module/greet/pkg.generated.mbti
 :language: moonbit
-:caption: pkg.generated.mbti
+:caption: greet/pkg.generated.mbti
 ```
 
 ## Navigate Code with `moon ide`
@@ -27,16 +27,16 @@ Run these commands from inside a MoonBit module root.
 
 ### Summarize a File or Package
 
-Run `moon ide outline .` to list top-level declarations in the current package without reading every function body:
+Run `moon ide outline ./greet` to list top-level declarations in the `greet` package without reading every function body:
 
 ```bash
-moon ide outline .
+moon ide outline ./greet
 ```
 
 Output excerpt:
 
 ```text
-greeter.mbt:
+greet.mbt:
  2 |using @fmt {shout}
    |...
  5 |#derive(Eq, Debug)
@@ -48,7 +48,7 @@ greeter.mbt:
    |...
 ```
 
-Pass a single file path (such as `moon ide outline ./greeter.mbt`) to limit the output to one file.
+Pass a single file path (such as `moon ide outline ./greet/greet.mbt`) to limit the output to one file.
 
 ### Search Exported APIs with `moon ide doc`
 
@@ -85,10 +85,10 @@ Use these four commands for targeted lookups and safe refactors:
 Pass `--loc` with a file path or a 1-based `path:line[:col]` position to narrow the lookup.
 
 ```bash
-moon ide peek-def greet --loc ./greeter.mbt
-moon ide find-references greet --loc ./greeter.mbt:36
-moon ide hover greet --loc ./greeter.mbt:36
-moon ide rename greet format_greeting --loc ./greeter.mbt:36
+moon ide peek-def greet --loc ./greet/greet.mbt
+moon ide find-references greet --loc ./greet/greet.mbt:36
+moon ide hover greet --loc ./greet/greet.mbt:36
+moon ide rename greet format_greeting --loc ./greet/greet.mbt:36
 ```
 
 `peek-def` prints the exact file range and function body:
@@ -96,7 +96,7 @@ moon ide rename greet format_greeting --loc ./greeter.mbt:36
 ```text
 Found 1 symbols matching 'greet':
 
-`pub fn greet` in package username/greeter at .../greeter.mbt:35-42
+`pub fn greet` in package username/greeter/greet at .../greet/greet.mbt:35-42
 35 | ///|
    | pub fn greet(name : String) -> String raise GreetingError {
    |   let clean = clean_name(name)
@@ -107,20 +107,20 @@ Found 1 symbols matching 'greet':
    | }
 ```
 
-`find-references` locates all 3 call sites in `greeter.mbt` and `greeter_test.mbt`.
+`find-references` locates all 3 call sites in `greet/greet.mbt` and `greet/greet_test.mbt`.
 `hover` returns the signature `fn greet(name : String) -> String raise GreetingError`.
 `rename` prints a patch-style diff without editing files; add `--apply` to rewrite files in place.
 
 Pass `--json` to `peek-def`, `find-references`, or `hover` when an agent parses structured output:
 
 ```bash
-moon ide peek-def greet --loc ./greeter.mbt --json
+moon ide peek-def greet --loc ./greet/greet.mbt --json
 ```
 
 Output:
 
 ```json
-[{"path":".../greeter.mbt","range":"36:8-36:13"}]
+[{"path":".../greet/greet.mbt","range":"36:8-36:13"}]
 ```
 
 ## Look Up Compiler Diagnostics Offline
@@ -215,7 +215,7 @@ Output from `username/greeter`:
 Total: 5 uncovered line(s) in 2 file(s)
 ```
 
-It reports 2 uncovered error branches in `greeter.mbt` and 3 uncovered lines in `cmd/main/main.mbt`.
+It reports 2 uncovered error branches in `greet/greet.mbt` and 3 uncovered lines in `main.mbt`.
 Redirect output with `moon coverage analyze > uncovered.log` when an agent inspects a large module.
 
 ## Prevent Pre-1.0 Syntax Hallucinations

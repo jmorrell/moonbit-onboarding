@@ -30,10 +30,10 @@ echo "=== 1. create-module (all targets) ==="
   cd "$SOURCES/create-module"
   moon check --deny-warn --target all
   moon test --deny-warn --target all
-  output="$(moon run cmd/main)"
-  echo "cmd/main output: $output"
+  output="$(moon run .)"
+  echo "create-module output: $output"
   if [[ "$output" != "[GREET] HELLO, MOONBIT! (x2)" ]]; then
-    echo "Unexpected cmd/main output: $output" >&2
+    echo "Unexpected create-module output: $output" >&2
     exit 1
   fi
 )

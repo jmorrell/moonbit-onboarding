@@ -1,5 +1,0 @@
-import {
-  "username/greeter",
-}
-
-pkgtype(kind: "executable")

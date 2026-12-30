@@ -97,26 +97,24 @@ Create `format/format.mbt`:
 Both `shout` and `badge` use `pub fn`, so other packages can call them.
 Functions without `pub` stay private to the `format` package.
 
-## Step 3: Convert the Root Package to a Library and Import Packages
+## Step 3: Create the `greet/` Package and Import Packages
 
-In the [5-Minute Quickstart](./quickstart.md), the root package was an executable (`main.mbt` and `pkgtype(kind: "executable")`).
-Now we are building a reusable library plus a CLI.
-
-Delete `main.mbt`:
+The root directory stays an executable (`main.mbt` and `pkgtype(kind: "executable")`), so `moon run .` keeps working at every step.
+Now create a second library package named `greet/`:
 
 ```bash
-rm main.mbt
+mkdir greet
 ```
 
-Replace the root `moon.pkg` (using your module's `name` if it differs from `username/greeter`):
+Create `greet/moon.pkg` (using your module's `name` if it differs from `username/greeter`):
 
-```{literalinclude} /sources/create-module/moon.pkg
+```{literalinclude} /sources/create-module/greet/moon.pkg
 :language: moonbit
-:caption: moon.pkg
+:caption: greet/moon.pkg
 ```
 
-Removing `pkgtype(kind: "executable")` turns the root directory into a library package.
-The `import` block declares `"username/greeter/format"` (`@fmt`) and `"moonbitlang/core/string"` for every `.mbt` file in the root directory.
+The `import` block declares `"username/greeter/format"` (`@fmt`) and `"moonbitlang/core/string"` for every `.mbt` file in `greet/`.
+The second `import` block adds `"moonbitlang/core/test"` only for black-box tests in `greet/`.
 
 These rules govern `moon.pkg` imports:
 
@@ -164,16 +162,16 @@ MoonBit functions report recoverable failures with `suberror` and `raise`:
 - Call `raise EmptyName` to abort and return the error.
 - Handle errors at the call site with `try { ... } catch { ... }`.
 
-Create `greeter.mbt`:
+Create `greet/greet.mbt`:
 
-```{literalinclude} /sources/create-module/greeter.mbt
+```{literalinclude} /sources/create-module/greet/greet.mbt
 :language: moonbit
-:caption: greeter.mbt
+:caption: greet/greet.mbt
 ```
 
-Key details in `greeter.mbt`:
+Key details in `greet/greet.mbt`:
 
-- `clean_name` has no `pub` modifier, so only the root package can call it.
+- `clean_name` has no `pub` modifier, so only the `greet` package can call it.
 - `raw.trim()` returns a `StringView` slice, and `.to_owned()` converts it back into a `String`.
 - `Greeting` uses `pub(all) struct`, so callers can construct `{ message: ..., repeat: ... }` directly.
 - `Summary` uses `pub struct`, so callers read `summary.text` and `summary.count`, but call `build_summary` to construct one.
@@ -190,26 +188,26 @@ Test files can also use their own `for "test"` or `for "wbtest"` imports in `moo
 ### White-Box Tests (`*_wbtest.mbt`)
 
 White-box tests run inside the package scope.
-They can call private functions like `clean_name` directly without a `@greeter.` prefix.
+They can call private functions like `clean_name` directly without a `@greet.` prefix.
 
-Create `greeter_wbtest.mbt`:
+Create `greet/greet_wbtest.mbt`:
 
-```{literalinclude} /sources/create-module/greeter_wbtest.mbt
+```{literalinclude} /sources/create-module/greet/greet_wbtest.mbt
 :language: moonbit
-:caption: greeter_wbtest.mbt
+:caption: greet/greet_wbtest.mbt
 ```
 
 ### Black-Box Tests (`*_test.mbt`)
 
 Black-box tests compile as an external caller of the package.
-MoonBit imports the current package automatically as `@greeter`.
+MoonBit imports the current package automatically as `@greet` (its last path segment).
 If you forget `pub` or `pub(all)` on an exported symbol, black-box tests catch the mistake immediately.
 
-Create `greeter_test.mbt`:
+Create `greet/greet_test.mbt`:
 
-```{literalinclude} /sources/create-module/greeter_test.mbt
+```{literalinclude} /sources/create-module/greet/greet_test.mbt
 :language: moonbit
-:caption: greeter_test.mbt
+:caption: greet/greet_test.mbt
 ```
 
 `@test.assert_eq` comes from `moonbitlang/core/test` and works on types deriving `Eq` and `Debug`.
@@ -232,38 +230,32 @@ Run all tests with warnings treated as errors:
 moon test --deny-warn
 ```
 
-## Step 6: Add `cmd/main` and Inspect the Public API
+## Step 6: Wire Up `main.mbt` and Inspect the Public API
 
-Executable packages declare `pkgtype(kind: "executable")` in `moon.pkg` and import your library package by full path.
+Executable packages declare `pkgtype(kind: "executable")` in `moon.pkg` and import library packages by full path.
 
-Create the `cmd/main` directory:
+Update the root `moon.pkg` (using the exact `name` from your `moon.mod`):
 
-```bash
-mkdir -p cmd/main
-```
-
-Create `cmd/main/moon.pkg` (using the exact `name` from your `moon.mod`):
-
-```{literalinclude} /sources/create-module/cmd/main/moon.pkg
+```{literalinclude} /sources/create-module/moon.pkg
 :language: moonbit
-:caption: cmd/main/moon.pkg
+:caption: moon.pkg
 ```
 
-Create `cmd/main/main.mbt`:
+Update `main.mbt`:
 
-```{literalinclude} /sources/create-module/cmd/main/main.mbt
+```{literalinclude} /sources/create-module/main.mbt
 :language: moonbit
-:caption: cmd/main/main.mbt
+:caption: main.mbt
 ```
 
-Run checks and execute `cmd/main` from the module root (`--deny-warn` treats warnings as errors):
+Run checks and execute the root package (`--deny-warn` treats warnings as errors):
 
 ```bash
 moon check --deny-warn
-moon run cmd/main
+moon run .
 ```
 
-Expected output from `moon run cmd/main`:
+Expected output from `moon run .`:
 
 ```text
 [GREET] HELLO, MOONBIT! (x2)
@@ -278,11 +270,11 @@ moon info
 ```
 
 Each `pkg.generated.mbti` lists every public type, error, and function signature in that package.
-Here is the generated file for the root package:
+Here is the generated file for `greet/`:
 
-```{literalinclude} /sources/create-module/pkg.generated.mbti
+```{literalinclude} /sources/create-module/greet/pkg.generated.mbti
 :language: moonbit
-:caption: pkg.generated.mbti
+:caption: greet/pkg.generated.mbti
 ```
 
 Check `pkg.generated.mbti` in pull requests to spot accidental API changes.
@@ -293,19 +285,31 @@ Your finished module layout looks like this:
 greeter
 ├── .gitignore
 ├── AGENTS.md
-├── cmd
-│   └── main
-│       ├── main.mbt
-│       └── moon.pkg
 ├── format
 │   ├── format.mbt
 │   └── moon.pkg
-├── greeter.mbt
-├── greeter_test.mbt
-├── greeter_wbtest.mbt
+├── greet
+│   ├── greet.mbt
+│   ├── greet_test.mbt
+│   ├── greet_wbtest.mbt
+│   └── moon.pkg
+├── main.mbt
 ├── moon.mod
 └── moon.pkg
 ```
+
+### Other Common Project Layouts
+
+This guide keeps the executable at the root so `moon run .` always works.
+You will also see two other layouts in MoonBit repositories:
+
+1. **Library at root + `cmd/main/`** (mooncakes.io libraries).
+   A package cannot be both a library and an executable at once.
+   Published libraries put the main library at the root so callers import `"alice/greeter"` instead of `"alice/greeter/greeter"`.
+   Any CLI binary lives in `cmd/main/` and runs with `moon run cmd/main`.
+2. **Clean root (no `.mbt` files at root).**
+   Omit the root `moon.pkg` and put all packages in subdirectories (`cmd/main/`, `format/`, `greet/`).
+   Alternatively, set `source = "src"` in `moon.mod` so `src/` becomes the root package `"alice/greeter"`.
 
 ## Step 7: External Dependencies and `internal/` Packages
 

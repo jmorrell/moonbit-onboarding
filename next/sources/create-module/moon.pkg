@@ -1,8 +1,5 @@
 import {
-  "username/greeter/format" @fmt,
-  "moonbitlang/core/string",
+  "username/greeter/greet",
 }
 
-import {
-  "moonbitlang/core/test",
-} for "test"
+pkgtype(kind: "executable")
