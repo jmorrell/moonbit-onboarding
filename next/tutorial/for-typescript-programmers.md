@@ -11,7 +11,7 @@ Map common TypeScript syntax, types, and project files to MoonBit 1.0.
 | Numbers | `number` (float64) | `Int32` (`Int`), `Int64`, `Double`, `Float` |
 | Text and booleans | `string`, `boolean` | `String`, `Bool` |
 | No return value | `void` | `Unit` (value `()`) |
-| Nullable value | `User \| undefined` | `User?` (`Option[User]`: `Some(u)` or `None`) |
+| Nullable value | `User \| undefined` | `User?` (`Option[User]`) |
 | Object shape | `interface` / `type` | `struct` |
 | Discriminated union | `type S = ... \| ...` | `enum` with exhaustive `match` |
 | Errors | `throw` / `try...catch` | `suberror` + `raise` + `catch` |
