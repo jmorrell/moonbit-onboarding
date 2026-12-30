@@ -10,7 +10,7 @@ This guide compares both targets and shows how to pass JavaScript strings direct
 | Memory and GC model | MoonBit compiles its own heap and allocator into linear memory | Host engine manages MoonBit structs and arrays as WebAssembly GC types |
 | Numeric binary (`wasm_demo.wasm`) | 323 bytes | 275 bytes |
 | String binary (`wasm_strings.wasm`) | 16,176 bytes | 8,505 bytes |
-| Runtime support | Wasmtime, Wasmer, WASI, older browsers, and Node.js | Node.js 22+, Deno, Cloudflare Workers, Chrome 119+, Firefox 120+, Safari 18.2+ |
+| Runtime support | Wasmtime, Wasmer, WASI, and Node.js | Current browsers, Node.js 22+, Deno, and Cloudflare Workers |
 | JS string interop | Encode and decode through linear memory | Direct JS string passing via `use-js-builtin-string` |
 | Best use cases | Standalone WASI binaries and non-JS runtimes | Browser apps, edge workers, and JS host libraries |
 
@@ -34,7 +34,7 @@ MoonBit does not bundle a separate allocator into your `.wasm` binary.
 
 Fewer runtime helpers produce smaller binaries and faster startup in JavaScript hosts.
 For numeric code in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md), the release binary is 275 bytes.
-WasmGC runs in Node.js 22+, Deno, Cloudflare Workers, Chrome 119+, Firefox 120+, and Safari 18.2+.
+WasmGC runs in current browsers, Node.js 22+, Deno, and Cloudflare Workers.
 
 ## Direct JS String Passing Without Re-Encoding
 

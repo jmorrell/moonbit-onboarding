@@ -5,7 +5,7 @@ Compile a MoonBit library to a compact WebAssembly (WasmGC) binary and call its 
 ## Prerequisites
 
 - Install the MoonBit toolchain (`moon`, `moonc`, and `moonrun`).
-- Install Node.js 22 or newer. Browser WasmGC requires Chrome 119+, Firefox 120+, or Safari 18.2+.
+- Install Node.js 22 or newer.
 
 ## Step 1: Create the Module
 
