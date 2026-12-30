@@ -199,5 +199,5 @@ MoonBit derives package structure from directories:
 ## Next Steps
 
 - Build a multi-package module in [Modules, Packages, and Imports](./create-module.md).
-- Build a native CLI in [Native CLI Quickstart](./cli-quickstart.md).
+- Follow [Build a CLI](./cli-quickstart.md) to build a native command-line tool.
 - Read the [Packages and Access Control Reference](https://docs.moonbitlang.com/en/latest/language/packages.html).

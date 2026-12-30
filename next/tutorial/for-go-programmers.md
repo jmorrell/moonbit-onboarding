@@ -197,5 +197,5 @@ Run `moon test` to execute all tests, and `moon test --update` to refresh `inspe
 ## Next Steps
 
 - Build a multi-package module in [Modules, Packages, and Imports](./create-module.md).
-- Build a native CLI in [Native CLI Quickstart](./cli-quickstart.md).
+- Follow [Build a CLI](./cli-quickstart.md) to build a native command-line tool.
 - Read the [Packages Reference](https://docs.moonbitlang.com/en/latest/language/packages.html) and [Testing Reference](https://docs.moonbitlang.com/en/latest/language/tests.html).

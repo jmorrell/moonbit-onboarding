@@ -341,5 +341,5 @@ Watch for these five common pre-1.0 mistakes during code review:
 
 ## Next Steps
 
-- Build a native CLI in [Native CLI Quickstart](./cli-quickstart.md).
+- Follow [Build a CLI](./cli-quickstart.md) to build a native command-line tool.
 - Serve a native JSON API in [Build an HTTP Server](./http-server.md).

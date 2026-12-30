@@ -1,7 +1,7 @@
 # Build an HTTP Server
 
 Build a native MoonBit HTTP JSON API with zero external dependencies.
-This guide follows the same library and executable layout as [Native CLI Quickstart](./cli-quickstart.md):
+This guide follows the same library and executable layout as [Build a CLI](./cli-quickstart.md):
 
 - Put JSON types, validation, and store logic in the root library package.
 - Return typed responses from the library so tests need no sockets.

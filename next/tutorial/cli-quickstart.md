@@ -1,4 +1,4 @@
-# Native CLI Quickstart
+# Build a CLI
 
 Build a native MoonBit command-line tool that downloads a URL to standard output or a file.
 This guide uses the standard MoonBit layout for CLI projects:
