@@ -27,8 +27,32 @@ The generated `moon.mod` should look something like this:
 - `name`: your module identifier in `<owner>/<project>` form (for example, `alice/greeter` if you ran `moon login`, or `username/greeter` by default).
   Every package import path inside this module starts with this name.
 - `version`: the semantic version string.
-- `readme`, `license`, and `preferred_target`: default metadata fields that `moon new` may add.
-- `import` (omitted here): external module dependencies added later with `moon add`.
+
+In larger projects, you may also see fields that are omitted from this minimal example:
+
+- `readme`: path to the module README file.
+- `license`: the SPDX license identifier (for example, `"Apache-2.0"`).
+- `preferred_target`: the default build target (`"wasm"`, `"wasm-gc"`, `"js"`, or `"native"`).
+- `import`: external module dependencies added with `moon add`.
+
+A fuller `moon.mod` looks like this:
+
+```{code-block} moonbit
+:caption: moon.mod (fuller example)
+name = "alice/greeter"
+
+version = "0.1.0"
+
+readme = "README.mbt.md"
+
+license = "Apache-2.0"
+
+preferred_target = "wasm-gc"
+
+import {
+  "moonbitlang/x@0.4.6",
+}
+```
 
 Wherever `moon.pkg` imports `username/greeter` below, substitute the exact `name` from your `moon.mod`.
 
