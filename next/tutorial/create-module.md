@@ -54,15 +54,18 @@ import {
 }
 ```
 
-Wherever `moon.pkg` imports `username/greeter` below, substitute the exact `name` from your `moon.mod`.
+### How Packages and `moon.pkg` Fit Together
 
-Package-level imports and package options belong in each directory's `moon.pkg` file instead.
+`moon.mod` configures the entire module, including external module dependencies.
+Inside the module, each package directory has its own `moon.pkg` file for that directory's package imports and options.
 
-Every package inside this module derives its import path from `name` plus its directory path:
+Every package derives its import path from `name` in `moon.mod` plus its directory path:
 
 - The root directory is `<module-name>`.
 - A `format/` subdirectory with a `moon.pkg` file is `<module-name>/format`.
 - The `cmd/main/` directory is `<module-name>/cmd/main`.
+
+Wherever a `moon.pkg` file imports `username/greeter` below, substitute the exact `name` from your `moon.mod`.
 
 After all steps, your module layout looks like this:
 
