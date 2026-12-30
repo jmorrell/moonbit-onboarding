@@ -168,6 +168,12 @@ moon build --target native
 
 MoonBit writes the executable to `_build/native/debug/build/download_cli.exe` (even on macOS and Linux).
 
+Run the compiled binary directly:
+
+```bash
+./_build/native/debug/build/download_cli.exe https://www.moonbitlang.com/llms.txt -o llms.txt
+```
+
 Your finished module layout looks like this:
 
 ```text
