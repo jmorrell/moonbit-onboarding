@@ -97,7 +97,7 @@ moon ide hover greet --loc ./greet/greet.mbt:36
 moon ide rename greet format_greeting --loc ./greet/greet.mbt:36
 ```
 
-`peek-def` prints the exact file range and function body:
+Running `moon ide peek-def greet --loc ./greet/greet.mbt` prints the exact file range and function body:
 
 ```text
 Found 1 symbols matching 'greet':
