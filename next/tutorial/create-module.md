@@ -323,9 +323,10 @@ Standard library packages under `moonbitlang/core/*` ship with the toolchain and
 
 ### Hiding Implementation Packages with `internal/`
 
-Place private subpackages inside a directory named `internal/`.
+The directory name `internal/` is special-cased by the compiler.
+Place private subpackages inside `internal/` to hide them from external callers.
 Only `username/greeter` and its subpackages can import `username/greeter/internal/parser`.
-External modules cannot import any package under `internal/`.
+The compiler rejects imports of any `internal/` package from outside the module.
 
 ## Next Steps
 
