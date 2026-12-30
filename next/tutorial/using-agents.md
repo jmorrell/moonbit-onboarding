@@ -1,13 +1,17 @@
 # Working with Coding Agents
 
-Use MoonBit's built-in files and CLI tools to guide coding agents, navigate code, and verify changes.
+MoonBit evolved alongside coding agents.
+Its design gives agents the context and tools they need to work faster and more accurately.
+This guide covers the built-in files and CLI commands that help agents navigate, edit, and verify MoonBit code.
 The examples below use the `username/greeter` module from [Modules, Packages, and Imports](./create-module.md).
 
-## What `moon new` Gives Your Agent
+## `AGENTS.md` Out of the Box
 
 `moon new` creates an `AGENTS.md` file in every new module root.
 It summarizes package structure (`moon.mod`, `moon.pkg`, `_test.mbt`, and `_wbtest.mbt`), `///|` top-level block separators, and core commands.
 It also links to the official MoonBit skills catalog at [github.com/moonbitlang/skills](https://github.com/moonbitlang/skills).
+
+## Compact Package Interfaces (`moon info`)
 
 Run `moon info` to generate a compact `pkg.generated.mbti` interface file for each package.
 An agent can read `.mbti` files instead of scanning every `.mbt` file in the module.
