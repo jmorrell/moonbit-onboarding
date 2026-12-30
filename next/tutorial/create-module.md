@@ -58,7 +58,9 @@ import {
 
 Every MoonBit module has one `moon.mod` at its root (usually the root of your repository).
 It configures the entire module, including external module dependencies.
-Inside the module, each package directory has its own `moon.pkg` file for that directory's package imports and options.
+A real MoonBit app has many `moon.pkg` files.
+Each package directory has its own `moon.pkg` file for that directory's imports and options.
+You can think of `moon.pkg` as replacing the `import` statements at the top of every file in that folder.
 
 Every package derives its import path from `name` in `moon.mod` plus its directory path:
 
