@@ -276,7 +276,7 @@ The `derive` output also notes that `moon fmt` migrates older trailing `derive(.
 
 ## Verify and Format Changes
 
-Ask your agent to run this loop after every code edit:
+Ask your agent to run these checks when finishing a task or before opening a pull request:
 
 ```bash
 moon check --deny-warn
