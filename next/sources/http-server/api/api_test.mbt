@@ -1,6 +1,6 @@
 ///|
 test "create and list items" {
-  let store = @http_server.ItemStore::new()
+  let store = @api.ItemStore::new()
   let created = store.create_item("{\"name\":\"  Write docs  \"}")
   assert_eq(created.status, 201)
   assert_eq(created.reason, "Created")
@@ -14,7 +14,7 @@ test "create and list items" {
 
 ///|
 test "reject blank item name" {
-  let store = @http_server.ItemStore::new()
+  let store = @api.ItemStore::new()
   let res = store.create_item("{\"name\":\"   \"}")
   assert_eq(res.status, 400)
   assert_eq(res.body, "{\"error\":\"name is required\"}")
@@ -23,7 +23,7 @@ test "reject blank item name" {
 
 ///|
 test "reject malformed json" {
-  let store = @http_server.ItemStore::new()
+  let store = @api.ItemStore::new()
   let res = store.create_item("{\"name\":")
   assert_eq(res.status, 400)
   assert_eq(res.body, "{\"error\":\"invalid json\"}")
@@ -32,11 +32,11 @@ test "reject malformed json" {
 
 ///|
 test "health and not found responses" {
-  let health = @http_server.health_response()
+  let health = @api.health_response()
   assert_eq(health.status, 200)
   assert_eq(health.body, "{\"status\":\"ok\"}")
 
-  let missing = @http_server.not_found_response()
+  let missing = @api.not_found_response()
   assert_eq(missing.status, 404)
   assert_eq(missing.body, "{\"error\":\"not found\"}")
 }

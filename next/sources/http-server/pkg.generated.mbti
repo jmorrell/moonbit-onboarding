@@ -1,49 +1,11 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "username/http_server"
 
-import {
-  "moonbitlang/core/json",
-}
-
 // Values
-pub fn health_response() -> ApiResponse
-
-pub fn not_found_response() -> ApiResponse
 
 // Errors
 
 // Types and methods
-pub(all) struct ApiResponse {
-  status : Int32
-  reason : String
-  body : String
-}
-
-#derive(@json.FromJson)
-pub(all) struct CreateItemRequest {
-  name : String
-}
-pub fn CreateItemRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-
-#derive(Eq, @json.FromJson, @json.ToJson)
-pub(all) struct Item {
-  id : Int32
-  name : String
-}
-pub fn Item::equal(Self, Self) -> Bool
-pub fn Item::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Item::not_equal(Self, Self) -> Bool
-pub fn Item::to_json(Self) -> @json.Json
-
-pub struct ItemStore {
-  items : Array[Item]
-  mut next_id : Int32
-}
-pub fn ItemStore::add_item(Self, String) -> Item
-pub fn ItemStore::create_item(Self, String) -> ApiResponse
-pub fn ItemStore::list(Self) -> Array[Item]
-pub fn ItemStore::list_items(Self) -> ApiResponse
-pub fn ItemStore::new() -> Self
 
 // Type aliases
 

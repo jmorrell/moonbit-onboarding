@@ -28,34 +28,19 @@ Both `frontend/` and `backend/` also declare `pkgtype(kind: "executable")`.
 Create a new module directory and enter it:
 
 ```bash
-moon new fullstack_one_project
-cd fullstack_one_project
+moon new fullstack_one_project && cd fullstack_one_project
 ```
 
-Delete the starter library and CLI files, then create the three package directories:
+```{note}
+As in the [5-Minute Quickstart](./quickstart.md), this guide assumes the minimal flat `moon new` layout (`.gitignore`, `AGENTS.md`, `moon.mod`, `moon.pkg`, and `main.mbt`).
+```
+
+Remove the starter `moon.pkg` and `main.mbt` so the root holds only `moon.mod`.
+Then create the `shared/`, `frontend/`, and `backend/` package directories:
 
 ```bash
-rm -rf cmd fullstack_one_project.mbt fullstack_one_project_test.mbt fullstack_one_project_wbtest.mbt moon.pkg
+rm moon.pkg main.mbt
 mkdir -p shared frontend backend
-```
-
-Keep repository files such as `.gitignore`, `README.md`, `README.mbt.md`, and `LICENSE`.
-After all steps, your source layout matches this tree:
-
-```text
-fullstack_one_project
-├── backend
-│   ├── index.html
-│   ├── main.mbt
-│   └── moon.pkg
-├── frontend
-│   ├── main.mbt
-│   └── moon.pkg
-├── moon.mod
-└── shared
-    ├── moon.pkg
-    ├── shared_test.mbt
-    └── task.mbt
 ```
 
 Replace `moon.mod` so the module `name` matches the `shared` package imports in `frontend/moon.pkg` and `backend/moon.pkg`:
@@ -205,6 +190,26 @@ Run checks and tests across every supported target from the module root:
 ```bash
 moon check --deny-warn --target all
 moon test --deny-warn --target all
+```
+
+Your finished module layout looks like this:
+
+```text
+fullstack_one_project
+├── .gitignore
+├── AGENTS.md
+├── backend
+│   ├── index.html
+│   ├── main.mbt
+│   └── moon.pkg
+├── frontend
+│   ├── main.mbt
+│   └── moon.pkg
+├── moon.mod
+└── shared
+    ├── moon.pkg
+    ├── shared_test.mbt
+    └── task.mbt
 ```
 
 ## Next Steps

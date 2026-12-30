@@ -81,25 +81,17 @@ Build and run a complete module named `wasm_strings`.
 Create a module named `wasm_strings` and enter its directory:
 
 ```bash
-moon new wasm_strings
-cd wasm_strings
+moon new wasm_strings && cd wasm_strings
 ```
 
-Delete the starter `cmd/` directory and white-box test file:
+```{note}
+As in the [5-Minute Quickstart](./quickstart.md), this guide assumes the minimal flat `moon new` layout (`.gitignore`, `AGENTS.md`, `moon.mod`, `moon.pkg`, and `main.mbt`).
+```
+
+Because this package is a `foreign_library` that exports functions instead of running `fn main`, remove `main.mbt`:
 
 ```bash
-rm -rf cmd wasm_strings_wbtest.mbt
-```
-
-After all steps, your source layout matches this tree:
-
-```text
-wasm_strings
-├── moon.mod
-├── moon.pkg
-├── run.mjs
-├── wasm_strings.mbt
-└── wasm_strings_test.mbt
+rm main.mbt
 ```
 
 ### Step 2: Configure `moon.mod` and `moon.pkg`
@@ -120,7 +112,7 @@ Replace `moon.pkg` to emit a linked `.wasm` binary (`foreign_library`) and enabl
 
 ### Step 3: Write Exported String Functions
 
-Replace `wasm_strings.mbt` with two functions that accept and return `String`:
+Create `wasm_strings.mbt` with two functions that accept and return `String`:
 
 ```{literalinclude} /sources/wasm-strings/wasm_strings.mbt
 :language: moonbit
@@ -132,7 +124,7 @@ The `#export_name("...")` attribute exposes each function under that exact name 
 
 ### Step 4: Test the MoonBit Package
 
-Replace `wasm_strings_test.mbt` with a black-box test covering Unicode text, whitespace, and tag normalization:
+Create `wasm_strings_test.mbt` with a black-box test covering Unicode text, whitespace, and tag normalization:
 
 ```{literalinclude} /sources/wasm-strings/wasm_strings_test.mbt
 :language: moonbit
@@ -188,6 +180,19 @@ wasm-gc-strings
 ```
 
 The emoji surrogate pair in `"  MoonBit 🚀  "` crosses the boundary intact.
+
+Your finished module layout looks like this:
+
+```text
+wasm_strings
+├── .gitignore
+├── AGENTS.md
+├── moon.mod
+├── moon.pkg
+├── run.mjs
+├── wasm_strings.mbt
+└── wasm_strings_test.mbt
+```
 
 ## When to Pick Which Target
 

@@ -12,26 +12,17 @@ Compile a MoonBit library to a compact WebAssembly (WasmGC) binary and call its 
 Create a new module named `wasm_demo` and enter its directory:
 
 ```bash
-moon new wasm_demo
-cd wasm_demo
+moon new wasm_demo && cd wasm_demo
 ```
 
-Delete the starter `cmd/` directory and white-box test file:
+```{note}
+As in the [5-Minute Quickstart](./quickstart.md), this guide assumes the minimal flat `moon new` layout (`.gitignore`, `AGENTS.md`, `moon.mod`, `moon.pkg`, and `main.mbt`).
+```
+
+A WebAssembly library exports functions instead of running `fn main`, so remove `main.mbt`:
 
 ```bash
-rm -rf cmd wasm_demo_wbtest.mbt
-```
-
-Keep the repository files (`.gitignore`, `LICENSE`, `README.mbt.md`).
-After all steps, your source layout matches this tree:
-
-```text
-wasm_demo
-├── moon.mod
-├── moon.pkg
-├── run.mjs
-├── wasm_demo.mbt
-└── wasm_demo_test.mbt
+rm main.mbt
 ```
 
 ## Step 2: Configure `moon.mod` and `moon.pkg`
@@ -43,7 +34,7 @@ Replace `moon.mod` to set `preferred_target = "wasm-gc"`:
 :caption: moon.mod
 ```
 
-Replace `moon.pkg` to mark the package as a foreign library:
+Replace `moon.pkg` with `pkgtype(kind: "foreign_library")` so MoonBit builds a library instead of an executable:
 
 ```{literalinclude} /sources/wasm-quickstart/moon.pkg
 :language: moonbit
@@ -55,7 +46,7 @@ In the next step, you attach `#export_name("...")` directly to each exported fun
 
 ## Step 3: Write Exported MoonBit Functions
 
-Replace `wasm_demo.mbt` with three exported numeric functions:
+Create `wasm_demo.mbt` with three exported numeric functions:
 
 ```{literalinclude} /sources/wasm-quickstart/wasm_demo.mbt
 :language: moonbit
@@ -68,7 +59,7 @@ Keep exported library functions free of `println` so the binary needs no extra h
 
 ## Step 4: Test the MoonBit Package
 
-Replace `wasm_demo_test.mbt` with a black-box test:
+Create `wasm_demo_test.mbt` with a black-box test:
 
 ```{literalinclude} /sources/wasm-quickstart/wasm_demo_test.mbt
 :language: moonbit
@@ -131,6 +122,19 @@ clamp_score(120, 0, 100) = 100
 In a browser, stream and load the file with `WebAssembly.instantiateStreaming(fetch("wasm_demo.wasm"))`.
 To pass JavaScript strings directly without copying through linear memory, enable `"use-js-builtin-string": true` in `moon.pkg`.
 See [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md) for a full runnable string example.
+
+Your finished module layout looks like this:
+
+```text
+wasm_demo
+├── .gitignore
+├── AGENTS.md
+├── moon.mod
+├── moon.pkg
+├── run.mjs
+├── wasm_demo.mbt
+└── wasm_demo_test.mbt
+```
 
 ## Next Steps
 

@@ -1,13 +1,13 @@
 ///|
 test "parse config for stdout" {
-  let config = @download_cli.parse_config(["https://example.com/feed.xml"])
+  let config = @app.parse_config(["https://example.com/feed.xml"])
   assert_eq(config.url, "https://example.com/feed.xml")
   @test.assert_eq(config.output, None)
 }
 
 ///|
 test "parse config for file output" {
-  let config = @download_cli.parse_config([
+  let config = @app.parse_config([
     "https://example.com/feed.xml", "-o", "feed.xml",
   ])
   assert_eq(config.url, "https://example.com/feed.xml")

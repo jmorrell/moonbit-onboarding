@@ -1,11 +1,11 @@
 # Build an HTTP Server
 
 Build a native MoonBit HTTP JSON API with zero external dependencies.
-This guide follows the same library and executable layout as [Build a CLI](./cli-quickstart.md):
+This guide uses the same root executable and subpackage layout as [Build a CLI](./cli-quickstart.md):
 
-- Put JSON types, validation, and store logic in the root library package.
-- Return typed responses from the library so tests need no sockets.
-- Keep `cmd/main` thin: bind the socket and dispatch routes there.
+- Put JSON types, validation, and store logic in the `api/` library subpackage.
+- Return typed responses from `api/` so tests need no sockets.
+- Keep the root executable (`main.mbt`) thin: bind the socket and dispatch routes there.
 - Use `moonbitlang/core/async/http` for native async serving.
 
 ## Prerequisites
@@ -14,39 +14,19 @@ This guide follows the same library and executable layout as [Build a CLI](./cli
 - Install a C compiler (such as `clang` or `gcc`) for the `native` target.
 - Install `curl` (optional) to test endpoints from the terminal.
 
-## Step 1: Create the Module
+## Step 1: Create the Module and Configure `moon.mod`
 
 Create a new module named `http_server` and enter its directory:
 
 ```bash
-moon new http_server
-cd http_server
+moon new http_server && cd http_server
 ```
 
-Delete the three starter source files:
-
-```bash
-rm http_server.mbt http_server_test.mbt http_server_wbtest.mbt
+```{note}
+As in the [5-Minute Quickstart](./quickstart.md), this guide assumes the minimal flat `moon new` layout (`.gitignore`, `AGENTS.md`, `moon.mod`, `moon.pkg`, and `main.mbt`).
 ```
 
-Keep the repository files (`.gitignore`, `.githooks/`, `.github/`, `AGENTS.md`, `LICENSE`, `README.mbt.md`).
-After all steps, your source layout matches this tree:
-
-```text
-http_server
-├── api.mbt
-├── api_test.mbt
-├── cmd
-│   └── main
-│       ├── main.mbt
-│       └── moon.pkg
-├── moon.mod
-└── moon.pkg
-```
-
-## Step 2: Configure the Module and Root Package
-
-Replace the module manifest `moon.mod` to set `preferred_target = "native"`:
+Replace `moon.mod` to set `preferred_target = "native"`:
 
 ```{literalinclude} /sources/http-server/moon.mod
 :language: moonbit
@@ -55,29 +35,35 @@ Replace the module manifest `moon.mod` to set `preferred_target = "native"`:
 
 With this setting, `moon check`, `moon test`, and `moon run` default to the `native` target.
 
-Replace the root package manifest `moon.pkg` to import only `moonbitlang/core/json`:
+## Step 2: Create the Pure `api/` Library Package
 
-```{literalinclude} /sources/http-server/moon.pkg
+Create the `api` directory for your JSON types, store, and handlers:
+
+```bash
+mkdir api
+```
+
+Create `api/moon.pkg` to import only `moonbitlang/core/json`:
+
+```{literalinclude} /sources/http-server/api/moon.pkg
 :language: moonbit
-:caption: moon.pkg
+:caption: api/moon.pkg
 ```
 
 `moonbitlang/core/json` ships in the standard library, so you do not need `moon add`.
-The root package uses no async IO, so it needs no experimental package option.
+Because `api/` uses no async IO, it stays free of experimental package options.
 
-## Step 3: Write the Pure API Library
-
-The root package defines the data types, in-memory store, and request handlers.
+The `api` package defines the data types, in-memory store, and request handlers.
 Each handler returns an `ApiResponse` with a status code, reason phrase, and JSON body.
 
-Create `api.mbt` in the module root:
+Create `api/api.mbt`:
 
-```{literalinclude} /sources/http-server/api.mbt
+```{literalinclude} /sources/http-server/api/api.mbt
 :language: moonbit
-:caption: api.mbt
+:caption: api/api.mbt
 ```
 
-Key details in `api.mbt`:
+Key details in `api/api.mbt`:
 
 - `#derive(...)` generates `Eq`, `ToJson`, and `FromJson` for `Item`, and `FromJson` for `CreateItemRequest`.
 - `pub extend` exposes derived trait functions as public methods, such as `item.to_json()` and `Item::from_json`.
@@ -88,16 +74,16 @@ Key details in `api.mbt`:
 - `request.name.trim().to_owned()` strips whitespace from the `StringView` slice and returns a `String`.
 - `create_item` rejects empty trimmed names with `400 Bad Request`, stores valid items, and returns `201 Created`.
 
-## Step 4: Test Without Sockets
+## Step 3: Test Without Sockets
 
 Because handlers return `ApiResponse` values, black-box tests need no listening socket.
-In `*_test.mbt` files, MoonBit imports the root package automatically as `@http_server`.
+In `api/api_test.mbt`, MoonBit imports the `api` package automatically as `@api`.
 
-Create `api_test.mbt` in the module root:
+Create `api/api_test.mbt`:
 
-```{literalinclude} /sources/http-server/api_test.mbt
+```{literalinclude} /sources/http-server/api/api_test.mbt
 :language: moonbit
-:caption: api_test.mbt
+:caption: api/api_test.mbt
 ```
 
 Run checks and tests from the module root:
@@ -109,41 +95,42 @@ moon test --deny-warn
 
 All four tests pass without opening a port.
 
-## Step 5: Wire Up `cmd/main`
+## Step 4: Wire Up the Root Executable
 
-The `cmd/main` package builds the executable binary and imports the async HTTP packages.
-`pkgtype(kind: "executable")` marks it as a runnable binary.
-`"username/http_server" @api` imports the root package under the custom alias `@api`.
-`moonbitlang/core/async` subpackages are experimental, so `cmd/main/moon.pkg` sets `options("allow-experimental-packages": true)`.
-Keeping that option in `cmd/main/moon.pkg` keeps your root library free of experimental dependencies.
+The root package builds the executable binary and imports the async HTTP packages.
+`pkgtype(kind: "executable")` marks the root package as a runnable binary.
+`"username/http_server/api"` imports the `api/` package automatically as `@api`.
+If your `moon.mod` uses a different `name`, substitute it in the import path.
+`moonbitlang/core/async` subpackages are experimental, so the root `moon.pkg` sets `options("allow-experimental-packages": true)`.
+Keeping that option at the root keeps `api/` free of experimental dependencies.
 
-Replace `cmd/main/moon.pkg`:
+Replace `moon.pkg`:
 
-```{literalinclude} /sources/http-server/cmd/main/moon.pkg
+```{literalinclude} /sources/http-server/moon.pkg
 :language: moonbit
-:caption: cmd/main/moon.pkg
+:caption: moon.pkg
 ```
 
-Replace `cmd/main/main.mbt` to bind `127.0.0.1:8080` and route requests to `@api`:
+Replace `main.mbt` to bind `127.0.0.1:8080` and route requests to `@api`:
 
-```{literalinclude} /sources/http-server/cmd/main/main.mbt
+```{literalinclude} /sources/http-server/main.mbt
 :language: moonbit
-:caption: cmd/main/main.mbt
+:caption: main.mbt
 ```
 
-Key details in `cmd/main/main.mbt`:
+Key details in `main.mbt`:
 
 - Declaring `async fn main` starts the native async runtime automatically.
 - `catch` handles bind failures on startup and falls back to `""` if reading a request body fails.
 - `match (request.meth, request.path)` dispatches each route to the library.
 - `send_api_response` writes the status, reason phrase, headers, and JSON body.
 
-## Step 6: Run and Test Live Endpoints
+## Step 5: Run, Build, and Test Live Endpoints
 
 Start the server from the module root:
 
 ```bash
-moon run cmd/main
+moon run .
 ```
 
 The server prints `listening on http://127.0.0.1:8080`.
@@ -180,6 +167,29 @@ Expected endpoint responses:
 | `GET /missing` | `404 Not Found` | `{"error":"not found"}` |
 
 Stop the server with `Ctrl-C` when you finish testing.
+
+Build a native binary:
+
+```bash
+moon build --target native
+```
+
+MoonBit writes the executable to `_build/native/debug/build/http_server.exe` (even on macOS and Linux).
+
+Your finished module layout looks like this:
+
+```text
+http_server
+├── .gitignore
+├── AGENTS.md
+├── api
+│   ├── api.mbt
+│   ├── api_test.mbt
+│   └── moon.pkg
+├── main.mbt
+├── moon.mod
+└── moon.pkg
+```
 
 ## Next Steps
 
