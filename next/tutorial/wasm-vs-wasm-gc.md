@@ -10,7 +10,7 @@ In particular, WasmGC passes strings across the boundary without copying through
 | --- | --- | --- |
 | Memory and GC model | MoonBit compiles its own heap and allocator into linear memory | Host engine manages MoonBit structs and arrays as WebAssembly GC types |
 | Binary size | Larger (bundles MoonBit's allocator and runtime) | Smaller (reuses host GC) |
-| Runtime support | Wasmtime, Wasmer, WASI, and Node.js | Current browsers, Node.js 22+, Deno, and Cloudflare Workers |
+| Runtime support | Wasmtime, Wasmer, WASI, and Node.js | Current browsers, Node.js 22+, and Cloudflare Workers |
 | JS string interop | Encode and decode through linear memory | Direct JS string passing via `use-js-builtin-string` |
 | Best use cases | Standalone WASI binaries and non-JS runtimes | Browser apps, edge workers, and JS host libraries |
 
@@ -33,7 +33,7 @@ MoonBit does not bundle a separate allocator into your `.wasm` binary.
 Fewer runtime helpers produce smaller binaries and faster startup in JavaScript hosts.
 For pure numeric code in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md), the gap is small: 275 bytes versus 323 bytes for linear `wasm`.
 Once a module allocates strings or structs, `wasm-gc` binaries are roughly half the size.
-WasmGC runs in current browsers, Node.js 22+, Deno, and Cloudflare Workers.
+WasmGC runs in current browsers, Node.js 22+, and Cloudflare Workers.
 
 ## Direct JS String Passing Without Re-Encoding
 
@@ -108,7 +108,7 @@ With `moonc v1.0.0-rc2`, this binary is 8,505 bytes with `--target wasm-gc --rel
 
 ## When to Pick Which Target
 
-- **Pick `wasm-gc`** when you deploy to browsers, Node.js 22+, Deno, or Cloudflare Workers.
+- **Pick `wasm-gc`** when you deploy to browsers, Node.js 22+, or Cloudflare Workers.
 - **Enable `"use-js-builtin-string": true`** when your `wasm-gc` exports accept or return JS strings.
 - **Pick `wasm`** when you target Wasmtime, Wasmer, WASI, embedded engines, or older runtimes without WasmGC.
 - **Pick `js`** when you want zero Wasm instantiation overhead and tight integration with npm packages.
