@@ -132,7 +132,7 @@ Add `pub` (`pub using @fmt {shout}`) to re-export the symbol from your package.
 ```
 
 Next, add `greet/greet.mbt` to the package.
-Before you write it, two MoonBit rules help explain the syntax below.
+Two MoonBit rules help explain the syntax below.
 
 MoonBit gives types four visibility levels.
 Understanding `pub` versus `pub(all)` prevents the most common beginner compiler error.
@@ -172,7 +172,7 @@ Key details in `greet/greet.mbt`:
 - `pub extend` promotes `equal` and `not_equal` into dot-callable methods.
 - Inside `greet_many`, `greet(name)` propagates `GreetingError` automatically because `greet_many` also declares `raise GreetingError`.
 
-## Step 4: Move Tests Into Separate Files
+## Step 4: Let's Add Tests
 
 At the end of the [5-Minute Quickstart](./quickstart.md), you put an inline `test` block inside `main.mbt`.
 As a package grows, move tests into separate files named by suffix.
@@ -208,6 +208,7 @@ Builtin `assert_eq` requires `Show`.
 
 ### Snapshot Tests (`inspect`)
 
+You might have noticed `inspect` in a handful of the tests above.
 `inspect(value, content="...")` compares the formatted string of `value` against `content`.
 You can omit `content` when writing a new test, then let MoonBit fill it in:
 
