@@ -1,7 +1,7 @@
 # Build an HTTP Server
 
 Build a native MoonBit HTTP JSON API with zero external dependencies.
-This guide uses the same root executable and subpackage layout as [Build a CLI](./cli-quickstart.md):
+This guide uses the same root executable and subpackage layout as [Build a CLI](./build-a-cli.md):
 
 - Put JSON types, validation, and store logic in the `api/` library subpackage.
 - Return typed responses from `api/` so tests need no sockets.
@@ -195,6 +195,6 @@ http_server
 
 ## Next Steps
 
-- Compile a MoonBit library to `.wasm` in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md).
+- Compile a MoonBit library to `.wasm` in [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md).
 - Share one validation package across `js` and `native` targets in [Fullstack in One Module](./fullstack-project.md).
 - Read the [Async Reference](https://docs.moonbitlang.com/en/latest/language/async-experimental.html) and [Moon CLI Commands Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html).

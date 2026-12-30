@@ -15,9 +15,9 @@ Read these three tutorials in order if you have never written MoonBit before.
 
 Build runnable outputs for native binaries, HTTP servers, WebAssembly, and fullstack apps.
 
-- [Build a CLI](./tutorial/cli-quickstart.md): Build a native command-line tool with argument parsing and async HTTP.
+- [Build a CLI](./tutorial/build-a-cli.md): Build a native command-line tool with argument parsing and async HTTP.
 - [Build an HTTP Server](./tutorial/http-server.md): Serve a native JSON API with zero external dependencies.
-- [Compile to WebAssembly (WasmGC)](./tutorial/wasm-quickstart.md): Export MoonBit functions to `.wasm` and call them from JavaScript.
+- [Compile to WebAssembly (WasmGC)](./tutorial/compile-to-wasm.md): Export MoonBit functions to `.wasm` and call them from JavaScript.
 - [WebAssembly Linear vs. WasmGC](./tutorial/wasm-vs-wasm-gc.md): Compare `wasm` and `wasm-gc`, and pass JavaScript strings without linear-memory buffers.
 - [Fullstack in One Module](./tutorial/fullstack-project.md): Share one validation package between a `js` frontend and a `native` backend.
 

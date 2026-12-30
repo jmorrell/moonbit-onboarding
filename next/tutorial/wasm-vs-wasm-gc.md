@@ -31,7 +31,7 @@ The host engine (V8, SpiderMonkey, or JavaScriptCore) tracks, collects, and recl
 MoonBit does not bundle a separate allocator into your `.wasm` binary.
 
 Fewer runtime helpers produce smaller binaries and faster startup in JavaScript hosts.
-For pure numeric code in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md), the gap is small: 275 bytes versus 323 bytes for linear `wasm`.
+For pure numeric code in [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md), the gap is small: 275 bytes versus 323 bytes for linear `wasm`.
 Once a module allocates strings or structs, `wasm-gc` binaries are roughly half the size.
 WasmGC runs in current browsers, Node.js 22+, and Cloudflare Workers.
 
@@ -68,7 +68,7 @@ With both options enabled, the `.wasm` binary needs no linear memory and no cust
 
 ### Example: Passing Strings Directly
 
-Using the same `foreign_library` setup from [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md), add `"use-js-builtin-string": true` to `moon.pkg`:
+Using the same `foreign_library` setup from [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md), add `"use-js-builtin-string": true` to `moon.pkg`:
 
 ```{literalinclude} /sources/wasm-strings/moon.pkg
 :language: moonbit

@@ -12,9 +12,9 @@ Copy the tutorial pages and backing source projects directly:
 | `next/tutorial/quickstart.md` | `next/tutorial/quickstart.md` | Add new page |
 | `next/tutorial/create-module.md` | `next/tutorial/create-module.md` | Add new page |
 | `next/tutorial/using-agents.md` | `next/tutorial/using-agents.md` | Add new page |
-| `next/tutorial/cli-quickstart.md` | `next/tutorial/cli-quickstart.md` | Replace existing page |
+| `next/tutorial/build-a-cli.md` | `next/tutorial/build-a-cli.md` | Replaces `next/tutorial/cli-quickstart.md`; redirect old slug if desired |
 | `next/tutorial/http-server.md` | `next/tutorial/http-server.md` | Add new page |
-| `next/tutorial/wasm-quickstart.md` | `next/tutorial/wasm-quickstart.md` | Add new page |
+| `next/tutorial/compile-to-wasm.md` | `next/tutorial/compile-to-wasm.md` | Replaces `next/tutorial/wasm-quickstart.md` (add new page or redirect old slug if desired) |
 | `next/tutorial/wasm-vs-wasm-gc.md` | `next/tutorial/wasm-vs-wasm-gc.md` | Add new page |
 | `next/tutorial/fullstack-project.md` | `next/tutorial/fullstack-project.md` | Replaces `next/tutorial/fullstack-one-project.md`; redirect old slug if desired |
 | `next/tutorial/for-typescript-programmers.md` | `next/tutorial/for-typescript-programmers.md` | Add new page |
@@ -67,9 +67,9 @@ Add the new pages to the `{toctree}` block in `next/tutorial/index.md`:
 quickstart
 create-module
 using-agents
-cli-quickstart
+build-a-cli
 http-server
-wasm-quickstart
+compile-to-wasm
 wasm-vs-wasm-gc
 fullstack-project
 for-typescript-programmers

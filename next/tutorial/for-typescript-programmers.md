@@ -219,5 +219,5 @@ Compile the same module to JavaScript (`--target js`), WebAssembly (`--target wa
 ## Next Steps
 
 - Learn packages and visibility in [Modules, Packages, and Imports](./create-module.md).
-- Export MoonBit to JavaScript via WebAssembly in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md).
+- Export MoonBit to JavaScript via WebAssembly in [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md).
 - Build a shared `js` + `native` app in [Fullstack in One Module](./fullstack-project.md).
