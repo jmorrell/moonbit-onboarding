@@ -24,16 +24,13 @@ The generated `moon.mod` should look something like this:
 
 `moon.mod` marks the **module** root and sets module-wide fields:
 
-- `name`: your module identifier, which prefixes every package import path inside the module.
+- `name`: your module identifier in `<owner>/<project>` form (for example, `alice/greeter` if you ran `moon login`, or `username/greeter` by default).
+  Every package import path inside this module starts with this name.
 - `version`: the semantic version string.
 - `readme`, `license`, and `preferred_target`: default metadata fields that `moon new` may add.
 - `import` (omitted here): external module dependencies added later with `moon add`.
 
-Check the `name` field in your `moon.mod`:
-
-- If you ran `moon login`, `name` uses your username (for example, `alice/greeter`).
-- Otherwise, `moon new` sets `name` to `username/greeter`.
-- Wherever `moon.pkg` imports `username/greeter` below, use the exact `name` from your `moon.mod`.
+Wherever `moon.pkg` imports `username/greeter` below, substitute the exact `name` from your `moon.mod`.
 
 Package-level imports and package options belong in each directory's `moon.pkg` file instead.
 
