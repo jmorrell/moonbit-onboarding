@@ -57,8 +57,6 @@ preferred_target = "native"
 supported_targets = "+wasm+wasm-gc+js+native"
 ```
 
-If you publish this module, rename `name` in `moon.mod` and both `shared` imports together.
-
 ## Step 2: Create the Shared Package
 
 The `shared` package defines the JSON contract and validation rules once for both targets.
