@@ -145,13 +145,13 @@ Place `--` before CLI flags so `moon run .` forwards them to your program.
 Write a response body to standard output:
 
 ```bash
-moon run . -- https://example.com/feed.xml
+moon run . -- https://example.com
 ```
 
 Write a response body to a file:
 
 ```bash
-moon run . -- https://example.com/feed.xml -o feed.xml
+moon run . -- https://example.com -o example.html
 ```
 
 Print the CLI help text:

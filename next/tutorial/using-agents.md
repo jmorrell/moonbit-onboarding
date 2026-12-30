@@ -325,7 +325,7 @@ Redirect output with `moon coverage analyze > uncovered.log` when an agent inspe
 Older models trained on pre-1.0 MoonBit code often emit outdated syntax.
 Give your agent these three references:
 
-- Single-file Markdown docs at [docs.moonbitlang.com/en/latest/llms.txt](https://docs.moonbitlang.com/en/latest/llms.txt).
+- Single-file Markdown docs at [www.moonbitlang.com/llms.txt](https://www.moonbitlang.com/llms.txt).
 - Local package and standard library lookups via `moon ide doc`.
 - Offline diagnostic and attribute docs via `moon explain`.
 
