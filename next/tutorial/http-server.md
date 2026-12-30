@@ -196,5 +196,5 @@ http_server
 ## Next Steps
 
 - Compile a MoonBit library to `.wasm` in [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md).
-- Share one validation package across `js` and `native` targets in [Fullstack in One Module](./fullstack-project.md).
+- Share one validation package across `js` and `native` targets in [Build a Fullstack App](./fullstack-app.md).
 - Read the [Async Reference](https://docs.moonbitlang.com/en/latest/language/async-experimental.html) and [Moon CLI Commands Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/commands.html).

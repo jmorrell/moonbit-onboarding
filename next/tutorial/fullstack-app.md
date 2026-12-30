@@ -1,4 +1,4 @@
-# Fullstack in One Module
+# Build a Fullstack App
 
 Build a fullstack app in one MoonBit module with one shared validation package and two target-specific executables:
 
@@ -92,12 +92,19 @@ Create `shared/shared_test.mbt` to verify validation rules, JSON encoding, and w
 ## Step 3: Create the Frontend Package (`js`)
 
 The `frontend` package runs in the browser and compiles only for the `js` target.
-It uses Rabbita, MoonBit's Elm-style browser UI framework, for state updates and HTTP requests.
+It uses [Rabbita](https://moonbit-community.github.io/rabbita/), MoonBit's Elm-style browser UI framework, for state updates and HTTP requests.
 
 Add Rabbita to `moon.mod` from the module root:
 
 ```bash
 moon add moonbit-community/rabbita@0.16.4
+```
+
+This updates `moon.mod` with an `import` block:
+
+```{literalinclude} /sources/fullstack-one-project/moon.mod
+:language: moonbit
+:caption: moon.mod
 ```
 
 Create `frontend/moon.pkg`:
