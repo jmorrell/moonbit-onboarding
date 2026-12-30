@@ -271,7 +271,9 @@ Here is the generated file for `greet/`:
 :caption: greet/pkg.generated.mbti
 ```
 
-Check `pkg.generated.mbti` in pull requests to spot accidental API changes.
+Checking `pkg.generated.mbti` diffs in pull requests makes accidental API changes easy to spot, especially when reviewing work from coding agents.
+Agents can also read these compact interface files instead of scanning full packages (see [Working with Coding Agents](./using-agents.md)).
+Package-level interfaces are also part of how MoonBit compiles packages independently and stays fast.
 
 Your finished module layout looks like this:
 
