@@ -81,23 +81,15 @@ Use `moon ide doc 'String::length'` or `moon ide doc '*parse*'` to narrow the lo
 
 ### Jump to Definitions, References, Types, and Renames
 
-Use these four commands for targeted lookups and safe refactors:
+Pass `--loc` with a file path or a 1-based `path:line[:col]` position to narrow each lookup.
 
-- `peek-def`: resolve a definition and print its surrounding source context.
-- `find-references`: list usages across the module and tests.
-- `hover`: print type signatures and doc comments at a `path:line[:col]` position.
-- `rename`: print a patch-style diff, or rewrite files with `--apply`.
-
-Pass `--loc` with a file path or a 1-based `path:line[:col]` position to narrow the lookup.
+**`peek-def`**: resolve a definition and print its surrounding source context.
 
 ```bash
 moon ide peek-def greet --loc ./greet/greet.mbt
-moon ide find-references greet --loc ./greet/greet.mbt:36
-moon ide hover greet --loc ./greet/greet.mbt:36
-moon ide rename greet format_greeting --loc ./greet/greet.mbt:36
 ```
 
-Running `moon ide peek-def greet --loc ./greet/greet.mbt` prints the exact file range and function body:
+Output:
 
 ```text
 Found 1 symbols matching 'greet':
@@ -113,9 +105,113 @@ Found 1 symbols matching 'greet':
    | }
 ```
 
-`find-references` locates all 3 call sites in `greet/greet.mbt` and `greet/greet_test.mbt`.
-`hover` returns the signature `fn greet(name : String) -> String raise GreetingError`.
-`rename` prints a patch-style diff without editing files; add `--apply` to rewrite files in place.
+**`find-references`**: list usages across the module and tests.
+
+```bash
+moon ide find-references greet --loc ./greet/greet.mbt:36
+```
+
+Output:
+
+```text
+Found 3 references for symbol 'greet':
+.../greet/greet.mbt:49:17-49:22:
+   |   name : String,
+   |   count_text : String,
+   | ) -> Greeting raise GreetingError {
+49 |   let message = greet(name)
+   |                 ^^^^^
+   |   let repeat = @string.parse_int(count_text) catch {
+   |     _ => raise InvalidRepeat(count_text)
+
+.../greet/greet_test.mbt:3:24-3:29:
+  | ///|
+  | test "greet formats a name" {
+3 |   let message = @greet.greet("  Ada  ")
+  |                        ^^^^^
+  |   inspect(message, content="HELLO, ADA!")
+  | }
+
+.../greet/greet_test.mbt:20:20-20:25:
+   | ///|
+   | test "greet raises EmptyName on blank input" {
+   |   let outcome = try {
+20 |     let _ = @greet.greet("   ")
+   |                    ^^^^^
+   |     "ok"
+   |   } catch {
+```
+
+**`hover`**: print type signatures and doc comments at a `path:line[:col]` position.
+
+```bash
+moon ide hover greet --loc ./greet/greet.mbt:36
+```
+
+Output:
+
+````text
+}
+
+///|
+pub fn greet(name : String) -> String raise GreetingError {
+       ^^^^^
+       ```moonbit
+       fn greet(name : String) -> String raise GreetingError
+       ```
+  let clean = clean_name(name)
+  if clean.length() == 0 {
+````
+
+**`rename`**: print a patch-style diff by default, or pass `--apply` to rewrite files in place.
+
+```bash
+moon ide rename greet format_greeting --loc ./greet/greet.mbt:36
+```
+
+Output:
+
+```text
+*** Begin Patch
+*** Update File: .../greet/greet.mbt
+@@
+ }
+ 
+ ///|
+-pub fn greet(name : String) -> String raise GreetingError {
++pub fn format_greeting(name : String) -> String raise GreetingError {
+   let clean = clean_name(name)
+   if clean.length() == 0 {
+     raise EmptyName
+@@
+   name : String,
+   count_text : String,
+ ) -> Greeting raise GreetingError {
+-  let message = greet(name)
++  let message = format_greeting(name)
+   let repeat = @string.parse_int(count_text) catch {
+     _ => raise InvalidRepeat(count_text)
+   }
+*** Update File: .../greet/greet_test.mbt
+@@
+ ///|
+ test "greet formats a name" {
+-  let message = @greet.greet("  Ada  ")
++  let message = @greet.format_greeting("  Ada  ")
+   inspect(message, content="HELLO, ADA!")
+ }
+ 
+@@
+ ///|
+ test "greet raises EmptyName on blank input" {
+   let outcome = try {
+-    let _ = @greet.greet("   ")
++    let _ = @greet.format_greeting("   ")
+     "ok"
+   } catch {
+     @greet.GreetingError::EmptyName => "empty"
+*** End Patch
+```
 
 Pass `--json` to `peek-def`, `find-references`, or `hover` when an agent parses structured output:
 
