@@ -97,7 +97,7 @@ Create `format/format.mbt`:
 Both `shout` and `badge` use `pub fn`, so other packages can call them.
 Functions without `pub` stay private to the `format` package.
 
-## Step 3: Create the `greet/` Package and Import Packages
+## Step 3: Create the `greet/` Package
 
 Create a second library package named `greet/`:
 
@@ -126,19 +126,13 @@ These rules govern `moon.pkg` imports:
   Prelude items (`Array`, `Option`, `Result`, `println`, `inspect`, `assert_eq`) also need no import.
   Other `moonbitlang/core/*` packages require an entry in `moon.pkg`.
 
-### Shortening Imported Names with `using`
-
-Inside a `.mbt` file, you can bring imported symbols into local scope with `using`:
-
-```moonbit
-///|
-using @fmt {shout}
+```{tip}
+Inside a `.mbt` file, you can shorten qualified calls with `using @fmt {shout}` (and then write `shout(...)` instead of `@fmt.shout(...)`).
+Add `pub` (`pub using @fmt {shout}`) to re-export the symbol from your package.
 ```
 
-You can then write `shout(...)` instead of `@fmt.shout(...)` in that file.
-Add `pub` (`pub using @fmt {shout}`) to re-export the symbol from your package.
-
-## Step 4: Visibility, Public API, and Typed Errors
+Next, add `greet/greet.mbt` to the package.
+Before you write it, two MoonBit rules help explain the syntax below.
 
 MoonBit gives types four visibility levels.
 Understanding `pub` versus `pub(all)` prevents the most common beginner compiler error.
@@ -178,7 +172,7 @@ Key details in `greet/greet.mbt`:
 - `pub extend` promotes `equal` and `not_equal` into dot-callable methods.
 - Inside `greet_many`, `greet(name)` propagates `GreetingError` automatically because `greet_many` also declares `raise GreetingError`.
 
-## Step 5: Move Tests Into Separate Files
+## Step 4: Move Tests Into Separate Files
 
 At the end of the [5-Minute Quickstart](./quickstart.md), you put an inline `test` block inside `main.mbt`.
 As a package grows, move tests into separate files named by suffix.
@@ -229,7 +223,7 @@ Run all tests with warnings treated as errors:
 moon test --deny-warn
 ```
 
-## Step 6: Wire Up `main.mbt` and Inspect the Public API
+## Step 5: Wire Up `main.mbt` and Inspect the Public API
 
 Executable packages declare `pkgtype(kind: "executable")` in `moon.pkg` and import library packages by full path.
 
@@ -310,7 +304,7 @@ You will also see two other layouts in MoonBit repositories:
    Omit the root `moon.pkg` and put all packages in subdirectories (`cmd/main/`, `format/`, `greet/`).
    Alternatively, set `source = "src"` in `moon.mod` so `src/` becomes the root package `"alice/greeter"`.
 
-## Step 7: External Dependencies and `internal/` Packages
+## Step 6: External Dependencies and `internal/` Packages
 
 ### Adding External Dependencies (Two-Step Rule)
 
