@@ -16,7 +16,7 @@ Copy the tutorial pages and backing source projects directly:
 | `next/tutorial/http-server.md` | `next/tutorial/http-server.md` | Add new page |
 | `next/tutorial/wasm-quickstart.md` | `next/tutorial/wasm-quickstart.md` | Add new page |
 | `next/tutorial/wasm-vs-wasm-gc.md` | `next/tutorial/wasm-vs-wasm-gc.md` | Add new page |
-| `next/tutorial/fullstack-one-project.md` | `next/tutorial/fullstack-one-project.md` | Replace existing page |
+| `next/tutorial/fullstack-project.md` | `next/tutorial/fullstack-project.md` | Replaces `next/tutorial/fullstack-one-project.md`; redirect old slug if desired |
 | `next/tutorial/for-typescript-programmers.md` | `next/tutorial/for-typescript-programmers.md` | Add new page |
 | `next/tutorial/for-rust-programmers.md` | `next/tutorial/for-rust-programmers.md` | Add new page |
 | `next/tutorial/for-go-programmers.md` | `next/tutorial/for-go-programmers.md` | Replace or link alongside `next/tutorial/for-go-programmers/` |
@@ -71,7 +71,7 @@ cli-quickstart
 http-server
 wasm-quickstart
 wasm-vs-wasm-gc
-fullstack-one-project
+fullstack-project
 for-typescript-programmers
 for-rust-programmers
 for-go-programmers

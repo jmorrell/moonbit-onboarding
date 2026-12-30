@@ -14,7 +14,7 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 - [Build an HTTP Server](./http-server.md): Serve a native JSON API with zero external dependencies.
 - [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md): Export MoonBit functions to `.wasm` and call them from JavaScript.
 - [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md): Compare `wasm` and `wasm-gc`, and pass JavaScript strings without linear-memory buffers.
-- [Fullstack in One Module](./fullstack-one-project.md): Share one validation package between a `js` frontend and a `native` backend.
+- [Fullstack in One Module](./fullstack-project.md): Share one validation package between a `js` frontend and a `native` backend.
 
 ## Coming From Another Language
 
@@ -31,7 +31,7 @@ cli-quickstart
 http-server
 wasm-quickstart
 wasm-vs-wasm-gc
-fullstack-one-project
+fullstack-project
 for-typescript-programmers
 for-rust-programmers
 for-go-programmers
