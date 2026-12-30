@@ -120,6 +120,8 @@ Replace `main.mbt` to bind `127.0.0.1:8080` and route requests to `@api`:
 
 Key details in `main.mbt`:
 
+- `let store = @api.ItemStore::new()` keeps all item state in memory, since this tutorial does not connect to a database.
+  Items reset whenever you restart the server.
 - Declaring `async fn main` starts the native async runtime automatically.
 - `catch` handles bind failures on startup and falls back to `""` if reading a request body fails.
 - `match (request.meth, request.path)` dispatches each route to the library.
