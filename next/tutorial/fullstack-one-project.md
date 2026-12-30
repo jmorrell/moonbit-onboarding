@@ -46,14 +46,18 @@ mkdir -p shared frontend backend
 
 Replace `moon.mod` so the module `name` matches the `shared` package imports in `frontend/moon.pkg` and `backend/moon.pkg`:
 
-```{literalinclude} /sources/fullstack-one-project/moon.mod
-:language: moonbit
+```{code-block} moonbit
 :caption: moon.mod
+name = "username/fullstack_project"
+
+version = "0.1.0"
+
+preferred_target = "native"
+
+supported_targets = "+wasm+wasm-gc+js+native"
 ```
 
 If you publish this module, rename `name` in `moon.mod` and both `shared` imports together.
-`moonbit-community/rabbita` is MoonBit's Elm-style browser UI framework, used by `frontend/` below.
-MoonBit downloads `moonbit-community/rabbita@0.16.4` automatically when you run `moon check`, `moon test`, or `moon build`.
 
 ## Step 2: Create the Shared Package
 
@@ -90,7 +94,13 @@ Create `shared/shared_test.mbt` to verify validation rules, JSON encoding, and w
 ## Step 3: Create the Frontend Package (`js`)
 
 The `frontend` package runs in the browser and compiles only for the `js` target.
-It uses Rabbita for state updates and HTTP requests.
+It uses Rabbita, MoonBit's Elm-style browser UI framework, for state updates and HTTP requests.
+
+Add Rabbita to `moon.mod` from the module root:
+
+```bash
+moon add moonbit-community/rabbita@0.16.4
+```
 
 Create `frontend/moon.pkg`:
 
