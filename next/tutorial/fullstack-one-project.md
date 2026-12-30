@@ -52,6 +52,7 @@ Replace `moon.mod` so the module `name` matches the `shared` package imports in 
 ```
 
 If you publish this module, rename `name` in `moon.mod` and both `shared` imports together.
+`moonbit-community/rabbita` is MoonBit's Elm-style browser UI framework, used by `frontend/` below.
 MoonBit downloads `moonbit-community/rabbita@0.16.4` automatically when you run `moon check`, `moon test`, or `moon build`.
 
 ## Step 2: Create the Shared Package
@@ -89,7 +90,7 @@ Create `shared/shared_test.mbt` to verify validation rules, JSON encoding, and w
 ## Step 3: Create the Frontend Package (`js`)
 
 The `frontend` package runs in the browser and compiles only for the `js` target.
-It uses Rabbita (a MoonBit browser UI library) for state updates and HTTP requests.
+It uses Rabbita for state updates and HTTP requests.
 
 Create `frontend/moon.pkg`:
 
