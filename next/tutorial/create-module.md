@@ -15,8 +15,7 @@ moon new greeter && cd greeter
 As in the [5-Minute Quickstart](./quickstart.md), this guide assumes the minimal flat `moon new` layout (`.gitignore`, `AGENTS.md`, `moon.mod`, `moon.pkg`, and `main.mbt`).
 ```
 
-Open `moon.mod`.
-It should look something like this:
+The generated `moon.mod` should look something like this:
 
 ```{literalinclude} /sources/create-module/moon.mod
 :language: moonbit
