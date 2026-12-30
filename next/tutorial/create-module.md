@@ -99,8 +99,7 @@ Functions without `pub` stay private to the `format` package.
 
 ## Step 3: Create the `greet/` Package and Import Packages
 
-The root directory stays an executable (`main.mbt` and `pkgtype(kind: "executable")`), so `moon run .` keeps working at every step.
-Now create a second library package named `greet/`:
+Create a second library package named `greet/`:
 
 ```bash
 mkdir greet
