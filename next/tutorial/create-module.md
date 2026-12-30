@@ -95,7 +95,7 @@ Create `format/format.mbt`:
 ```
 
 Both `shout` and `badge` use `pub fn`, so other packages can call them.
-Functions without `pub` stay private to the `format` package, and `\{tag}` interpolates variables into string literals.
+Functions without `pub` stay private to the `format` package.
 
 ## Step 3: Convert the Root Package to a Library and Import Packages
 
