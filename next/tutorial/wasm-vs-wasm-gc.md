@@ -22,11 +22,12 @@ Because the `.wasm` binary manages its own memory, it does not need a host garba
 This makes `wasm` portable across standalone runtimes such as Wasmtime, Wasmer, and WASI hosts.
 
 Carrying that runtime increases binary size and JavaScript interop cost.
+WebAssembly linear memory can only grow and never shrinks back to the host runtime until the instance exits.
 
 ## How `wasm-gc` Works
 
 The `wasm-gc` target compiles MoonBit structs, tuples, and arrays directly to WebAssembly GC types.
-The host engine (V8, SpiderMonkey, or JavaScriptCore) tracks and collects those objects.
+The host engine (V8, SpiderMonkey, or JavaScriptCore) tracks, collects, and reclaims those objects automatically.
 MoonBit does not bundle a separate allocator into your `.wasm` binary.
 
 Fewer runtime helpers produce smaller binaries and faster startup in JavaScript hosts.
