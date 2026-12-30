@@ -119,10 +119,6 @@ fib(10) = 55
 clamp_score(120, 0, 100) = 100
 ```
 
-In a browser, stream and load the file with `WebAssembly.instantiateStreaming(fetch("wasm_demo.wasm"))`.
-To pass JavaScript strings directly without copying through linear memory, enable `"use-js-builtin-string": true` in `moon.pkg`.
-See [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md) for a full runnable string example.
-
 Your finished module layout looks like this:
 
 ```text
