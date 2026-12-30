@@ -1,4 +1,4 @@
-name = "moonbit-community/fullstack-one-project-doc"
+name = "username/fullstack_project"
 
 version = "0.1.0"
 

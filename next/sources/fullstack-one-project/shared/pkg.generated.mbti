@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/fullstack-one-project-doc/shared"
+package "username/fullstack_project/shared"
 
 import {
   "moonbitlang/core/json",

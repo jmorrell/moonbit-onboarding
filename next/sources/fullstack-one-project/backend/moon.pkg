@@ -1,5 +1,5 @@
 import {
-  "moonbit-community/fullstack-one-project-doc/shared",
+  "username/fullstack_project/shared",
   "moonbitlang/core/json",
   "moonbitlang/core/async/fs",
   "moonbitlang/core/async/http",

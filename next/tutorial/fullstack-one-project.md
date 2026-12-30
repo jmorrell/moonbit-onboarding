@@ -29,7 +29,7 @@ Both `frontend/` and `backend/` also declare `pkgtype(kind: "executable")`.
 Create a new module directory and enter it:
 
 ```bash
-moon new fullstack_one_project && cd fullstack_one_project
+moon new fullstack_project && cd fullstack_project
 ```
 
 ```{note}
@@ -196,7 +196,7 @@ moon test --deny-warn --target all
 Your finished module layout looks like this:
 
 ```text
-fullstack_one_project
+fullstack_project
 ├── .gitignore
 ├── AGENTS.md
 ├── backend
