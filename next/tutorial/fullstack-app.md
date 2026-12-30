@@ -231,5 +231,6 @@ fullstack_project
 
 ## Next Steps
 
+- Compile a MoonBit library to `.wasm` in [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md).
 - Read the [Supported Targets Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#supported-targets) and [Error Handling Reference](https://docs.moonbitlang.com/en/latest/language/error-handling.html).
 - Compare MoonBit with your background in [MoonBit for TypeScript Developers](./for-typescript-programmers.md), [MoonBit for Rust Developers](./for-rust-programmers.md), or [MoonBit for Go Developers](./for-go-programmers.md).

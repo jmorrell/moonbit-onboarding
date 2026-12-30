@@ -12,9 +12,9 @@ Read the Getting Started tutorials in order, then pick a target guide or languag
 
 - [Build a CLI](./build-a-cli.md): Build a native CLI with argument parsing and async HTTP.
 - [Build an HTTP Server](./http-server.md): Serve a native JSON API with zero external dependencies.
+- [Build a Fullstack App](./fullstack-app.md): Share one validation package between a `js` frontend and a `native` backend.
 - [Compile to WebAssembly (WasmGC)](./compile-to-wasm.md): Export MoonBit functions to `.wasm` and call them from JavaScript.
 - [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md): Compare `wasm` and `wasm-gc`, and pass JavaScript strings without linear-memory buffers.
-- [Build a Fullstack App](./fullstack-app.md): Share one validation package between a `js` frontend and a `native` backend.
 
 ## Coming From Another Language
 
@@ -29,9 +29,9 @@ create-module
 using-agents
 build-a-cli
 http-server
+fullstack-app
 compile-to-wasm
 wasm-vs-wasm-gc
-fullstack-app
 for-typescript-programmers
 for-rust-programmers
 for-go-programmers

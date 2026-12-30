@@ -14,9 +14,9 @@ Copy the tutorial pages and backing source projects directly:
 | `next/tutorial/using-agents.md` | `next/tutorial/using-agents.md` | Add new page |
 | `next/tutorial/build-a-cli.md` | `next/tutorial/build-a-cli.md` | Replaces `next/tutorial/cli-quickstart.md`; redirect old slug if desired |
 | `next/tutorial/http-server.md` | `next/tutorial/http-server.md` | Add new page |
+| `next/tutorial/fullstack-app.md` | `next/tutorial/fullstack-app.md` | Replaces `next/tutorial/fullstack-one-project.md`; redirect old slug if desired |
 | `next/tutorial/compile-to-wasm.md` | `next/tutorial/compile-to-wasm.md` | Replaces `next/tutorial/wasm-quickstart.md` (add new page or redirect old slug if desired) |
 | `next/tutorial/wasm-vs-wasm-gc.md` | `next/tutorial/wasm-vs-wasm-gc.md` | Add new page |
-| `next/tutorial/fullstack-app.md` | `next/tutorial/fullstack-app.md` | Replaces `next/tutorial/fullstack-one-project.md`; redirect old slug if desired |
 | `next/tutorial/for-typescript-programmers.md` | `next/tutorial/for-typescript-programmers.md` | Add new page |
 | `next/tutorial/for-rust-programmers.md` | `next/tutorial/for-rust-programmers.md` | Add new page |
 | `next/tutorial/for-go-programmers.md` | `next/tutorial/for-go-programmers.md` | Replace or link alongside `next/tutorial/for-go-programmers/` |
@@ -69,9 +69,9 @@ create-module
 using-agents
 build-a-cli
 http-server
+fullstack-app
 compile-to-wasm
 wasm-vs-wasm-gc
-fullstack-app
 for-typescript-programmers
 for-rust-programmers
 for-go-programmers

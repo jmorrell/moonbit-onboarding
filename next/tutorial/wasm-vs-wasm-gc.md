@@ -115,6 +115,6 @@ With `moonc v1.0.0-rc2`, this binary is 8,505 bytes with `--target wasm-gc --rel
 
 ## Next Steps
 
-- Share one package between a `js` browser app and a `native` backend in [Build a Fullstack App](./fullstack-app.md).
+- Compare MoonBit with your background in [MoonBit for TypeScript Developers](./for-typescript-programmers.md), [MoonBit for Rust Developers](./for-rust-programmers.md), or [MoonBit for Go Developers](./for-go-programmers.md).
 - Read the [FFI and Wasm Exports Reference](https://docs.moonbitlang.com/en/latest/language/ffi.html).
 - Read the [Package Link Options Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options).

@@ -135,5 +135,4 @@ wasm_demo
 ## Next Steps
 
 - Compare linear `wasm` with `wasm-gc` and JS string builtins in [WebAssembly Linear vs. WasmGC](./wasm-vs-wasm-gc.md).
-- Share one package between a `js` browser app and a `native` backend in [Build a Fullstack App](./fullstack-app.md).
 - Read the [FFI and Wasm Exports Reference](https://docs.moonbitlang.com/en/latest/language/ffi.html) and [Package Link Options Reference](https://docs.moonbitlang.com/en/latest/toolchain/moon/package.html#link-options).
