@@ -15,9 +15,8 @@ moon new greeter && cd greeter
 As in the [5-Minute Quickstart](./quickstart.md), this guide assumes the minimal flat `moon new` layout (`.gitignore`, `AGENTS.md`, `moon.mod`, `moon.pkg`, and `main.mbt`).
 ```
 
-Open `moon.mod` in your editor to inspect it.
-Do not overwrite `moon.mod` for this guide.
-A minimal `moon.mod` looks like this:
+Open `moon.mod` to check its `name` field.
+You do not need to edit it for this guide; a minimal `moon.mod` looks like this:
 
 ```{literalinclude} /sources/create-module/moon.mod
 :language: moonbit
@@ -33,7 +32,7 @@ A minimal `moon.mod` looks like this:
 
 Check the `name` field in your `moon.mod`:
 
-- If you ran `moon login`, `name` uses your username (for example, `jmorrell/greeter`).
+- If you ran `moon login`, `name` uses your username (for example, `alice/greeter`).
 - Otherwise, `moon new` sets `name` to `username/greeter`.
 - Wherever `moon.pkg` imports `username/greeter` below, use the exact `name` from your `moon.mod`.
 
