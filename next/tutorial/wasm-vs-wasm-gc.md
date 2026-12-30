@@ -31,7 +31,8 @@ The host engine (V8, SpiderMonkey, or JavaScriptCore) tracks, collects, and recl
 MoonBit does not bundle a separate allocator into your `.wasm` binary.
 
 Fewer runtime helpers produce smaller binaries and faster startup in JavaScript hosts.
-For numeric code in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md), the release binary is 275 bytes.
+For pure numeric code in [Compile to WebAssembly (WasmGC)](./wasm-quickstart.md), the gap is small: 275 bytes versus 323 bytes for linear `wasm`.
+Once a module allocates strings or structs, `wasm-gc` binaries are roughly half the size.
 WasmGC runs in current browsers, Node.js 22+, Deno, and Cloudflare Workers.
 
 ## Direct JS String Passing Without Re-Encoding
