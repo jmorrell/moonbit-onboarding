@@ -283,15 +283,18 @@ greeter
 ├── AGENTS.md
 ├── format
 │   ├── format.mbt
-│   └── moon.pkg
+│   ├── moon.pkg
+│   └── pkg.generated.mbti
 ├── greet
 │   ├── greet.mbt
 │   ├── greet_test.mbt
 │   ├── greet_wbtest.mbt
-│   └── moon.pkg
+│   ├── moon.pkg
+│   └── pkg.generated.mbti
 ├── main.mbt
 ├── moon.mod
-└── moon.pkg
+├── moon.pkg
+└── pkg.generated.mbti
 ```
 
 ### Other Common Project Layouts
