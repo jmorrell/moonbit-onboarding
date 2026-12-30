@@ -21,6 +21,7 @@ Both `frontend/` and `backend/` also declare `pkgtype(kind: "executable")`.
 ## Prerequisites
 
 - Install the MoonBit toolchain (`moon`, `moonc`, and `moonrun`).
+- Install a C compiler (such as `clang` or `gcc`) for the `native` target.
 - Install `curl` (optional) to test API endpoints from the terminal.
 
 ## Step 1: Create the Module Layout
