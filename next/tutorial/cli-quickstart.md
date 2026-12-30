@@ -80,8 +80,13 @@ Create `app/download.mbt` to download the URL to a file (`-o`) or standard outpu
 :caption: app/download.mbt
 ```
 
-`app/download.mbt` uses `Config` from `app/config.mbt` with no import because both files belong to the `app` package.
-`defer` closes each stream when `run` returns, and `200..<300` matches HTTP 2xx status codes.
+Key details in `app/download.mbt`:
+
+- `pub async fn` marks a function that performs async IO.
+  Unlike JavaScript or Rust, MoonBit has no `await` keyword: calling an `async` function inside another `async fn` suspends automatically.
+  Async functions can also raise errors (such as `fail(...)`) without writing `raise` in their signature.
+- `app/download.mbt` uses `Config` from `app/config.mbt` with no import because both files belong to the `app` package.
+- `defer` closes each stream when `run` returns, and `200..<300` matches HTTP 2xx status codes.
 
 ## Step 5: Test the Pure Logic
 
