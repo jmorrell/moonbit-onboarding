@@ -22,7 +22,9 @@ Here is the generated interface for `username/greeter/greet`:
 
 ## Navigate Code with `moon ide`
 
-Use `moon ide` for compiler-aware navigation instead of text search.
+In most languages, coding agents search the filesystem and read many files to gather context.
+Agents can use `moon ide` for compiler-aware navigation instead of text search.
+These commands help agents understand a codebase quickly without burning a lot of tokens.
 Run these commands from inside a MoonBit module root.
 
 ### Summarize a File or Package
