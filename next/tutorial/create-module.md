@@ -82,6 +82,8 @@ touch format/moon.pkg
 `format/moon.pkg` is completely empty, and that is normal.
 Even when empty, `moon.pkg` marks `format/` as a MoonBit library package with no imports yet.
 All `.mbt` files inside `format/` share one namespace without per-file `import` lines.
+Packages are per-directory, not recursive: a subfolder like `format/helpers/` needs its own `moon.pkg` and becomes a separate package.
+To split code within one package without adding imports, place sibling `.mbt` files in the same directory.
 
 Create `format/format.mbt`:
 
