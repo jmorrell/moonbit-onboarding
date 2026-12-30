@@ -63,10 +63,11 @@ A real MoonBit app has many `moon.pkg` files.
 Each package directory has its own `moon.pkg` file for that directory's imports and options.
 You can think of `moon.pkg` as replacing the `import` statements at the top of every file in that folder.
 
-Every package derives its import path from `name` in `moon.mod` plus its directory path:
+Every package derives its import path from `name` in `moon.mod` plus its directory path.
+For example, if `name` is `alice/greeter`:
 
-- The root directory is `<module-name>`.
-- A `format/` subdirectory with a `moon.pkg` file is `<module-name>/format`.
+- The root directory is `alice/greeter`.
+- A `format/` subdirectory with a `moon.pkg` file is `alice/greeter/format`.
 
 Wherever a `moon.pkg` file imports `username/greeter` below, substitute the exact `name` from your `moon.mod`.
 
